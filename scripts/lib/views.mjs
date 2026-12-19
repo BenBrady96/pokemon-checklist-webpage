@@ -28,6 +28,7 @@ export const slugify = (name) => name
 const plainName = (name) => name.replace(/’/g, "'");
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const trainerMatcher = ({ name, match }) => match || new RegExp(`^${escapeRe(name)}(?:'s\\b|$| \\(| -| \\[)|(?:Orders|Research) \\[${escapeRe(name)}\\]`);
 
 async function loadGameSets(game) {

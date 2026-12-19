@@ -10,8 +10,6 @@ export const SPECIES_FIX = { 412: 'Burmy', 892: 'Urshifu', 898: 'Calyrex', 901: 
 
 export const DEX_FIX = { 'ecard3-47': [], 'me06-100': [] };
 
-const team = (name, pattern) => ({ name, match: new RegExp(pattern) });
-
 export const TRAINERS = [
   'Misty', 'Brock', 'Erika', 'Sabrina', 'Blaine', 'Lt. Surge', 'Koga', 'Giovanni', 'Red', 'Blue', 'Lance', 'Bill', 'Professor Oak', 'Ash',
   'Ethan', 'Professor Elm', 'Whitney', 'Morty', 'Jasmine', 'Karen',
@@ -41,13 +39,13 @@ export const GROUPS = [
   { name: 'Ultra Beasts', dex: [793, 794, 795, 796, 797, 798, 799, 803, 804, 805, 806] },
   { name: 'Legendary titans', dex: [377, 378, 379, 486, 894, 895] },
   { name: 'Paradox Pokémon', dex: [984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 1005, 1006, 1007, 1008, 1009, 1010, 1020, 1021, 1022, 1023] },
-  team('Team Rocket', "^(?:Team )?Rocket(?:'s\\b|$| )"),
-  team('Team Magma', '\\bTeam Magma\\b'),
-  team('Team Aqua', '\\bTeam Aqua\\b'),
-  team('Team Galactic', '\\bTeam Galactic\\b'),
-  team('Team Plasma', '\\bTeam Plasma\\b'),
-  team('Team Flare', '\\bTeam Flare\\b'),
-  team('Team Skull', '\\bTeam Skull\\b'),
-  team('Team Yell', '\\bTeam Yell\\b'),
-  team('Team Star', '\\bTeam Star\\b'),
+  { name: 'Team Rocket', match: /^(?:Team )?Rocket(?:'s\b|$| )/ },
+  { name: 'Team Magma', match: /\bTeam Magma\b/ },
+  { name: 'Team Aqua', match: /\bTeam Aqua\b/ },
+  { name: 'Team Galactic', match: /\bTeam Galactic\b/ },
+  { name: 'Team Plasma', match: /\bTeam Plasma\b/ },
+  { name: 'Team Flare', match: /\bTeam Flare\b/ },
+  { name: 'Team Skull', match: /\bTeam Skull\b/ },
+  { name: 'Team Yell', match: /\bTeam Yell\b/ },
+  { name: 'Team Star', match: /\bTeam Star\b/ },
 ];

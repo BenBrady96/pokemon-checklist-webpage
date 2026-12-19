@@ -1,3 +1,4 @@
+// nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
 const named = (name) => ({ name, match: new RegExp(`(^|[^\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\w-])`) });
 
 export const CHARACTERS = [
