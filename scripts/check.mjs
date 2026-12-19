@@ -196,7 +196,15 @@ function checkSources(id, guide, cited) {
   const dashed = textsOf(guide).filter((s) => s.includes('—'));
   check(!dashed.length, `${id}: guide text has em dashes: ${dashed.map((s) => s.slice(0, 50)).join(' | ')}`);
 }
-const syncKeys = new Map([...models.values()].map((m) => [m.syncKey, m.id]));
+const syncKeys = new Map([...models.values()].map((m) => [m.syncKey.toUpperCase(), m.id]));
+const KEY_PREFIX = { yugioh: 'Y', lorcana: 'I' };
+const prefixFits = (game, key) => Object.entries(KEY_PREFIX).every(([g, prefix]) => (g === game) === key.toUpperCase().startsWith(prefix));
+const launchStep = (entry) => {
+  if (entry.game === 'lorcana') return `When LorcanaJSON lists its cards, move it from UPCOMING into the set list in config/lorcana/sets.mjs and run npm run sets -- --only ${entry.id}`;
+  if (entry.game === 'yugioh') return `When YGOPRODeck lists its cards, add launch: true to its UPCOMING entry in config/yugioh/sets.mjs and follow Adding Yu-Gi-Oh! sets in DEVELOPMENT.md`;
+  if (entry.source === 'tcgplayer') return `When TCGplayer lists its cards, move it from UPCOMING to HAND in config/pokemon/sets.mjs with its group in tcgplayer and run npm run sets -- --only ${entry.slug}`;
+  return `When TCGdex has ${entry.tcgdex}, move it from UPCOMING to HAND in config/pokemon/sets.mjs and run npm run sets -- --only ${entry.slug}`;
+};
 for (const entry of [...COMING_SOON, ...CONFIG.filter((e) => e.guide)]) {
   const { guide, id } = entry;
   const live = CONFIG.includes(entry);
@@ -210,15 +218,15 @@ for (const entry of [...COMING_SOON, ...CONFIG.filter((e) => e.guide)]) {
   check(guide.releaseSource && (guide.dates || []).every((d) => isDate(d.date) && d.source), `${id}: the release date and every key date have a source`);
   check(Array.isArray(guide.products) && guide.products.every((p) => Number.isInteger(p.tcg) && p.name && p.contents && (p.rrp || []).every((r) => r.price > 0 && /^(gbp|usd|eur)$/.test(r.currency) && r.store && r.source)), `${id}: every guide product has a TCGplayer id, a name and contents, and shop prices name a store and a source`);
   check(!guide.products.length || guide.productsSource, `${id}: a guide with products names the source of their contents (productsSource)`);
+  check(!guide.productGroups || (Array.isArray(guide.productGroups) && guide.productGroups.every(Number.isInteger)), `${id}: productGroups is a list of TCGplayer group ids`);
   check(!guide.releaseWindow || (guide.releaseWindow.short && guide.releaseWindow.long), `${id}: a release window has a short and a long form`);
   check(new Set(guide.products.map((p) => p.tcg)).size === guide.products.length, `${id}: guide products aren't listed twice`);
   if (!live) {
-    check(/^[A-Za-z0-9]{1,16}$/.test(entry.syncKey) && !syncKeys.has(entry.syncKey), `${id}: sync key ${entry.syncKey} is valid and not used by ${syncKeys.get(entry.syncKey)}`);
-    if (today >= guide.released) {
-      console.warn(entry.game === 'lorcana'
-        ? `⚠ ${id} came out on ${guide.released}. When LorcanaJSON lists its cards, move it from UPCOMING into the set list in config/lorcana/sets.mjs and run npm run sets -- --only ${id}`
-        : `⚠ ${id} came out on ${guide.released}. When TCGdex has ${entry.tcgdex}, move it from UPCOMING to HAND in config/pokemon/sets.mjs and run npm run sets -- --only ${entry.slug}`);
-    }
+    const key = entry.syncKey || '';
+    check(/^[A-Za-z0-9]{1,16}$/.test(key) && !syncKeys.has(key.toUpperCase()), `${id}: sync key ${key} is valid and not used by ${syncKeys.get(key.toUpperCase())}`);
+    check(COMING_SOON.filter((e) => e.syncKey?.toUpperCase() === key.toUpperCase()).length === 1, `${id}: no other coming-soon set reserves sync key ${key}`);
+    check(prefixFits(entry.game, key), `${id}: sync key ${key} follows its game's prefix (Yu-Gi-Oh! Y, Lorcana I, no other game's)`);
+    if (today >= guide.released) console.warn(`⚠ ${id} came out on ${guide.released}. ${launchStep(entry)}`);
   }
 }
 for (const guide of GUIDES) {
@@ -346,7 +354,6 @@ if (tradeSets.length >= 2) {
 const allModels = [...models.values()];
 const keys = allModels.map((m) => m.syncKey.toUpperCase());
 check(new Set(keys).size === keys.length, 'sync keys are unique across games, ignoring case');
-const KEY_PREFIX = { yugioh: 'Y', lorcana: 'I' };
 for (const [game, prefix] of Object.entries(KEY_PREFIX)) {
   if (!allModels.some((m) => m.game.id === game)) continue;
   check(allModels.every((m) => (m.game.id === game) === m.syncKey.toUpperCase().startsWith(prefix)), `${GAMES[game].shortName} sync keys start with ${prefix} and no other game's do`);

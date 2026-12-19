@@ -1,5 +1,7 @@
 import generated from './generated-sets.json' with { type: 'json' };
 import DELTA_REIGN from './coming-soon/delta-reign.mjs';
+import FLOWING_FISTS from './coming-soon/flowing-fists.mjs';
+import VALENTINES_2027 from './coming-soon/valentines-2027.mjs';
 
 export const SERIES = [
   'Mega Evolution', 'Scarlet & Violet', 'Sword & Shield', 'Sun & Moon', 'XY', 'Black & White', 'Call of Legends',
@@ -459,6 +461,9 @@ export const HAND = [
   { slug: 'sv-energy', tcgdex: 'sve', series: SV, kind: 'energy', name: 'SV Energy', syncKey: 'SVE', tcgplayer: [24382], theme: { accent: '#6CC24A', chrome: '#13261A' } },
 ];
 
-export const UPCOMING = [];
+export const UPCOMING = [
+  { slug: 'flowing-fists', tcgdex: 'me07', series: MEGA, syncKey: 'FLO', tcgplayer: [24955], theme: { accent: '#38B2C8', chrome: '#15161F' }, guide: FLOWING_FISTS },
+  { slug: 'valentines-2027', name: 'Valentine’s 2027', series: 'Other', kind: 'collection', source: 'tcgplayer', tcgplayer: [], released: '2027-01-15', syncKey: 'VAL27', theme: { accent: '#E2457A', chrome: '#2B0C22' }, guide: VALENTINES_2027 },
+];
 
 export default [...HAND, ...generated.filter((g) => !HAND.some((h) => h.slug === g.slug))];

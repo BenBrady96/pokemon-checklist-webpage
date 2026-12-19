@@ -263,15 +263,17 @@ const linkMeta = (c, today) => {
 const setLinkHtml = (c, today) => `<li><a href="${c.id}/">${escapeHtml(c.name)}</a> <small>${linkMeta(c, today)}</small></li>`;
 
 function moreSetsHtml(entry, catalog) {
-  const expansions = (catalog?.collections || []).filter((c) => c.game === entry.game && c.kind === 'expansion');
-  const inSeries = expansions.filter((c) => c.series === entry.series);
-  const sets = (inSeries.length ? inSeries : expansions)
+  const kind = entry.kind || 'expansion';
+  const sameKind = (catalog?.collections || []).filter((c) => c.game === entry.game && c.kind === kind && c.total > 0);
+  const inSeries = sameKind.filter((c) => c.series === entry.series);
+  const sets = (inSeries.length ? inSeries : sameKind)
     .sort((a, b) => b.released.localeCompare(a.released))
     .slice(0, 6);
   if (!sets.length) return '';
-  const series = escapeHtml(inSeries.length ? entry.series : GAMES[entry.game].name);
+  const named = inSeries.length && entry.series !== 'Other';
+  const series = escapeHtml(named ? entry.series : GAMES[entry.game].name);
   return `<h2 id="guide-more">More ${series} checklists</h2>`
-    + `<p>These ${inSeries.length ? `${series} ` : ''}sets already have free checklists:</p>`
+    + `<p>These ${named ? `${series} ` : ''}sets already have free checklists:</p>`
     + `<ul class="guide-more">${sets.map((c) => setLinkHtml(c)).join('')}</ul>`;
 }
 
@@ -281,7 +283,7 @@ const byRelease = (a, b) => a.released.localeCompare(b.released) || a.name.local
 function relatedSetsHtml(id, catalog, today) {
   const current = catalog?.collections.find((c) => c.id === id);
   if (!current) return '';
-  const soon = COMING_SOON.map((e) => ({ id: e.id, game: e.game, name: e.guide.name, series: e.series, kind: 'expansion', released: e.guide.released, when: e.guide.releaseWindow?.short, soon: true }));
+  const soon = COMING_SOON.map((e) => ({ id: e.id, game: e.game, name: e.guide.name, series: e.series, kind: e.kind || 'expansion', released: e.guide.released, when: e.guide.releaseWindow?.short, soon: true }));
   const pool = [...catalog.collections.filter((c) => c.total > 0), ...soon].filter((c) => c.game === current.game && c.id !== id);
   const inSeries = pool.filter((c) => c.series === current.series);
   const others = inSeries.length ? inSeries : pool.filter((c) => c.kind === current.kind);
@@ -774,7 +776,8 @@ function collectionsHtml(catalog, values = new Map(), soon = [], today = isoToda
     let shown = 0;
     for (const series of game.series) {
       const inSeries = sets.filter((c) => c.series === series);
-      const soonTiles = upcoming.filter((s) => s.entry.series === series).map((s) => soonTileHtml(s, today));
+      const soonIn = upcoming.filter((s) => s.entry.series === series);
+      const soonTiles = soonIn.map((s) => soonTileHtml(s, today));
       if (!inSeries.length && !soonTiles.length) continue;
       const open = shown++ < OPEN_SERIES;
       const count = inSeries.length + soonTiles.length;
@@ -782,10 +785,12 @@ function collectionsHtml(catalog, values = new Map(), soon = [], today = isoToda
       let body;
       const kindGroups = GAMES[game.id]?.KIND_GROUPS;
       if (kindGroups) {
-        const blocks = kindGroups.map(([kind, heading]) => [heading, inSeries.filter((c) => c.kind === kind), kind === 'expansion']).filter(([, list]) => list.length);
+        const kinds = new Set(kindGroups.map(([kind]) => kind));
+        const soonOf = (kind) => soonIn.filter((s) => (kinds.has(s.entry.kind) ? s.entry.kind : 'expansion') === kind).map((s) => soonTileHtml(s, today)).join('');
+        const blocks = kindGroups.map(([kind, heading]) => [heading, inSeries.filter((c) => c.kind === kind), kind === 'expansion', soonOf(kind)]).filter(([, list, , soon]) => list.length || soon);
         body = blocks.length <= 1
-          ? `<div class="set-grid">${soonTiles.join('')}${tiles(blocks[0]?.[1] || [])}</div>`
-          : blocks.map(([heading, list, main]) => `<h4 class="home-series__sub">${escapeHtml(heading)}</h4><div class="set-grid${main ? '' : ' set-grid--small'}">${main ? soonTiles.join('') : ''}${tiles(list)}</div>`).join('');
+          ? `<div class="set-grid">${blocks[0]?.[3] || ''}${tiles(blocks[0]?.[1] || [])}</div>`
+          : blocks.map(([heading, list, main, soon]) => `<h4 class="home-series__sub">${escapeHtml(heading)}</h4><div class="set-grid${main ? '' : ' set-grid--small'}">${soon}${tiles(list)}</div>`).join('');
       } else {
         const expansions = inSeries.filter((c) => c.kind === 'expansion');
         const main = expansions.length ? expansions : inSeries;

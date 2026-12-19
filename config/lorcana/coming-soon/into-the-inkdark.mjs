@@ -3,7 +3,7 @@ export default {
   released: '2027-02-12',
   releaseSource: 'official',
   published: '2026-10-28',
-  updated: '2026-10-28',
+  updated: '2026-12-19',
   dates: [
     { date: '2027-02-05', text: 'Prerelease events begin, with Into the Inkdark Prerelease Boxes.', source: 'official' },
     { date: '2027-02-12', text: 'Release day: Into the Inkdark booster packs and products go on sale.', source: 'official' },

@@ -1,0 +1,194 @@
+{
+  "id": "yugioh/glorious-victors",
+  "game": "yugioh",
+  "slug": "glorious-victors",
+  "name": "Glorious Victors",
+  "series": "SEVENS & GO RUSH!!",
+  "kind": "expansion",
+  "code": "GLVI",
+  "syncKey": "YGLVI",
+  "released": "2026-12-03",
+  "defaultTier": "grand",
+  "sections": [
+    {
+      "id": "main",
+      "name": "Main Set",
+      "range": "GLVI-EN001–GLVI-EN060",
+      "tier": "standard"
+    },
+    {
+      "id": "r-sr",
+      "name": "Super Rares",
+      "range": "18 cards",
+      "tier": "master"
+    },
+    {
+      "id": "r-cr",
+      "name": "Collector’s Rares",
+      "range": "15 cards",
+      "tier": "master"
+    },
+    {
+      "id": "r-str",
+      "name": "Starlight Rares",
+      "range": "10 cards",
+      "tier": "master"
+    }
+  ],
+  "summary": [
+    [
+      "main",
+      "Main set"
+    ],
+    [
+      "r-sr",
+      "Super Rares"
+    ],
+    [
+      "r-cr",
+      "Collector’s Rares"
+    ],
+    [
+      "r-str",
+      "Starlight Rares"
+    ]
+  ],
+  "quickAdd": {
+    "placeholder": "e.g. 1-20, 45, SCR12, 60x2",
+    "example": "1-20, 45x2, SCR12",
+    "hint": "Separate with commas or spaces. <b>1-20</b> is a range and <b>45x2</b> is two copies. Other rarities use their short name and number: <b>SCR12</b> is card 12’s Secret Rare, and ranges work too (<b>QCSR1-QCSR20</b>).",
+    "empty": "Cards run from GLVI-EN001 to GLVI-EN060."
+  },
+  "help": {
+    "tiers": "<b>Standard or Master:</b> pick what you’re collecting above the cards. Standard is the 60 cards, each in its main rarity. Master adds the 43 other rarities. Cards you’ve marked are kept when you switch."
+  },
+  "seo": {
+    "title": "Yu-Gi-Oh! Glorious Victors Checklist · All 60 Cards",
+    "description": "Free Yu-Gi-Oh! Glorious Victors checklist with no ads, no sign-up and no tracking. Track all 60 cards, or every rarity for a master set, with images, copy counts, binder pages and prices.",
+    "ogTitle": "Yu-Gi-Oh! Glorious Victors Checklist",
+    "ogDescription": "Track all 60 cards in Yu-Gi-Oh! Glorious Victors, plus 43 other rarities. Free, with no ads, no sign-up and no tracking.",
+    "twitterDescription": "Track all 60 cards in Yu-Gi-Oh! Glorious Victors. Free, with no ads, no sign-up and no tracking."
+  },
+  "about": {
+    "title": "About the Glorious Victors set",
+    "paragraphs": [
+      "Glorious Victors is a Yu-Gi-Oh! TCG booster set released on 3 December 2026, in the SEVENS &amp; GO RUSH!! era. It has 60 cards, and with the 43 other rarities there are 103 to collect in all.",
+      "Choose what you’re collecting: the <b>Standard set</b> (the 60 cards, each in its main rarity) or the <b>Master set</b> (all 103, adding the 43 other rarities).",
+      "This free checklist lets you tick off the cards you own, count spare copies for trading, see your progress by rarity and plan your binder pages. It works on phones and computers, even offline, and your collection stays on your device.",
+      "Card details and images come from YGOPRODeck, and prices from TCGplayer."
+    ]
+  },
+  "source": {
+    "ygoprodeck": [
+      "Glorious Victors"
+    ],
+    "tcgplayer": [
+      24822
+    ]
+  },
+  "cards": [
+    {"id":"001","section":"main","num":"001","printed":"GLVI-EN001","name":"Zenet Revelator Nefertari","ctype":"monster","keywords":"Zenet Zombie LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Zombie / Effect","atk":0,"def":1000},"rarity":"UR","img":"84512726","code":"1","tcg":735803,"grp":24822,"idx":0},
+    {"id":"002","section":"main","num":"002","printed":"GLVI-EN002","name":"Zenet Revelator Amenhotep","ctype":"monster","keywords":"Zenet Zombie LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Zombie / Effect","atk":0,"def":1500},"rarity":"R","img":"10007434","code":"2","tcg":735806,"grp":24822,"idx":1},
+    {"id":"003","section":"main","num":"003","printed":"GLVI-EN003","name":"Zenet-Nakhte Sphinx","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 12","t":"Zombie / Ritual / Effect","atk":5000,"def":2500},"rarity":"ScR","img":"47095439","code":"3","tcg":735808,"grp":24822,"idx":2},
+    {"id":"004","section":"main","num":"004","printed":"GLVI-EN004","name":"Tau-Zenet Adjat","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Zombie / Ritual / Effect","atk":3200,"def":2500},"rarity":"SR","img":"73490148","code":"4","tcg":735811,"grp":24822,"idx":3},
+    {"id":"005","section":"main","num":"005","printed":"GLVI-EN005","name":"Zenet-Mose Nekhbet","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 6","t":"Zombie / Ritual / Effect","atk":2800,"def":1500},"rarity":"SR","img":"10884847","code":"5","tcg":735813,"grp":24822,"idx":4},
+    {"id":"006","section":"main","num":"006","printed":"GLVI-EN006","name":"Pere-Zenet Em Heru","ctype":"spell","keywords":"Zenet Field Spell","stats":{"t":"Field Spell"},"rarity":"R","img":"46273941","code":"6","tcg":735815,"grp":24822,"idx":5},
+    {"id":"007","section":"main","num":"007","printed":"GLVI-EN007","name":"Zenet Per Aarkh","ctype":"spell","keywords":"Zenet Normal Spell","stats":{"t":"Normal Spell"},"rarity":"UR","img":"72278590","code":"7","tcg":735817,"grp":24822,"idx":6},
+    {"id":"008","section":"main","num":"008","printed":"GLVI-EN008","name":"Return Journey to the Light \"Zenet\"","ctype":"spell","keywords":"Zenet Normal Spell","stats":{"t":"Normal Spell"},"rarity":"UR","img":"9762295","code":"8","tcg":735819,"grp":24822,"idx":7},
+    {"id":"009","section":"main","num":"009","printed":"GLVI-EN009","name":"Amduat Zenet","ctype":"trap","keywords":"Zenet Normal Trap","stats":{"t":"Normal Trap"},"rarity":"R","img":"45151304","code":"9","tcg":735821,"grp":24822,"idx":8},
+    {"id":"010","section":"main","num":"010","printed":"GLVI-EN010","name":"Zenet Cataract","ctype":"trap","keywords":"Zenet Normal Trap","stats":{"t":"Normal Trap"},"rarity":"R","img":"12555008","code":"10","tcg":735823,"grp":24822,"idx":9},
+    {"id":"011","section":"main","num":"011","printed":"GLVI-EN011","name":"Zenet Thunder Fall","ctype":"trap","keywords":"Zenet Counter Trap","stats":{"t":"Counter Trap"},"rarity":"R","img":"48940617","code":"11","tcg":735825,"grp":24822,"idx":10},
+    {"id":"012","section":"main","num":"012","printed":"GLVI-EN012","name":"Tri-Horned Dragon","ctype":"monster","keywords":"Dragon DARK Normal Monster","stats":{"a":"DARK","l":"Level 8","t":"Dragon / Normal","atk":2850,"def":2350},"rarity":"R","img":"39111158","code":"12","tcg":735827,"grp":24822,"idx":11},
+    {"id":"013","section":"main","num":"013","printed":"GLVI-EN013","name":"Black Skull Dragon","ctype":"monster","keywords":"Archfiend Dragon DARK Fusion Monster","stats":{"a":"DARK","l":"Level 9","t":"Dragon / Fusion","atk":3200,"def":2500},"rarity":"R","img":"11901678","code":"13","tcg":735828,"grp":24822,"idx":12},
+    {"id":"014","section":"main","num":"014","printed":"GLVI-EN014","name":"Twin-Headed Thunder Dragon","ctype":"monster","keywords":"Thunder Dragon Thunder LIGHT Fusion Monster","stats":{"a":"LIGHT","l":"Level 7","t":"Thunder / Fusion","atk":2800,"def":2100},"rarity":"R","img":"54752875","code":"14","tcg":735829,"grp":24822,"idx":13},
+    {"id":"015","section":"main","num":"015","printed":"GLVI-EN015","name":"Sea Monster of Theseus","ctype":"monster","keywords":"Zombie WATER Fusion Monster","stats":{"a":"WATER","l":"Level 5","t":"Zombie / Fusion","atk":2200,"def":1800},"rarity":"R","img":"96334243","code":"15","tcg":735830,"grp":24822,"idx":14},
+    {"id":"016","section":"main","num":"016","printed":"GLVI-EN016","name":"Cielo, the Veil of Raise Moon","ctype":"monster","keywords":"Raise Moon Spellcaster LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 7","t":"Spellcaster / Effect","atk":2100,"def":2100},"rarity":"ScR","img":"75934716","code":"16","tcg":735831,"grp":24822,"idx":15},
+    {"id":"017","section":"main","num":"017","printed":"GLVI-EN017","name":"Carol, the Elegance of Raise Moon","ctype":"monster","keywords":"Raise Moon Zombie DARK Effect Monster","stats":{"a":"DARK","l":"Level 7","t":"Zombie / Effect","atk":1400,"def":1400},"rarity":"UR","img":"11333460","code":"17","tcg":735834,"grp":24822,"idx":16},
+    {"id":"018","section":"main","num":"018","printed":"GLVI-EN018","name":"Lapi, the Wings of Raise Moon","ctype":"monster","keywords":"Raise Moon Beast EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 7","t":"Beast / Effect","atk":700,"def":2100},"rarity":"UR","img":"47828069","code":"18","tcg":735836,"grp":24822,"idx":17},
+    {"id":"019","section":"main","num":"019","printed":"GLVI-EN019","name":"Sharna, the Blade of Raise Moon","ctype":"monster","keywords":"Raise Moon Warrior WIND Effect Monster","stats":{"a":"WIND","l":"Level 7","t":"Warrior / Effect","atk":2800,"def":1400},"rarity":"SR","img":"74212164","code":"19","tcg":735838,"grp":24822,"idx":18},
+    {"id":"020","section":"main","num":"020","printed":"GLVI-EN020","name":"Kulshe, the Beacon of Raise Moon","ctype":"monster","keywords":"Raise Moon Dragon FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 7","t":"Dragon / Effect","atk":2800,"def":700},"rarity":"R","img":"10611873","code":"20","tcg":735840,"grp":24822,"idx":19},
+    {"id":"021","section":"main","num":"021","printed":"GLVI-EN021","name":"Squeeze, the New Moon of Raise Moon","ctype":"monster","keywords":"Raise Moon Aqua WATER Effect Monster","stats":{"a":"WATER","l":"Level 7","t":"Aqua / Effect","atk":700,"def":1400},"rarity":"ScR","img":"47605577","code":"21","tcg":735843,"grp":24822,"idx":20},
+    {"id":"022","section":"main","num":"022","printed":"GLVI-EN022","name":"Cielo, the Night Sky of Raise Moon - No More Bets!","ctype":"monster","keywords":"Raise Moon Spellcaster LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Spellcaster / Xyz","atk":2100,"def":2100},"rarity":"UR","img":"73090586","code":"22","tcg":735845,"grp":24822,"idx":21},
+    {"id":"023","section":"main","num":"023","printed":"GLVI-EN023","name":"Squeeze, the Full Moon of Raise Moon - JACKPOT!","ctype":"monster","keywords":"Raise Moon Machine LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Machine / Xyz","atk":1400,"def":2800},"rarity":"SR","img":"9484285","code":"23","tcg":735847,"grp":24822,"idx":22},
+    {"id":"024","section":"main","num":"024","printed":"GLVI-EN024","name":"Stars of Raise Moon","ctype":"spell","keywords":"Raise Moon Normal Spell","stats":{"t":"Normal Spell"},"rarity":"UR","img":"46983930","code":"24","tcg":735849,"grp":24822,"idx":23},
+    {"id":"025","section":"main","num":"025","printed":"GLVI-EN025","name":"Raise Moon - The City that Never Sleeps","ctype":"spell","keywords":"Raise Moon Continuous Spell","stats":{"t":"Continuous Spell"},"rarity":"SR","img":"72978038","code":"25","tcg":735851,"grp":24822,"idx":24},
+    {"id":"026","section":"main","num":"026","printed":"GLVI-EN026","name":"The Bright Lights of Raise Moon","ctype":"trap","keywords":"Raise Moon Normal Trap","stats":{"t":"Normal Trap"},"rarity":"R","img":"9362643","code":"26","tcg":735853,"grp":24822,"idx":25},
+    {"id":"027","section":"main","num":"027","printed":"GLVI-EN027","name":"Number 76: Harmonizer Gradielle","ctype":"monster","keywords":"Fairy LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Fairy / Xyz","atk":2700,"def":2100},"rarity":"R","img":"92015800","code":"27","tcg":735855,"grp":24822,"idx":26},
+    {"id":"028","section":"main","num":"028","printed":"GLVI-EN028","name":"Number C6: Chronomaly Chaos Atlandis","ctype":"monster","keywords":"Chaos Machine LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Machine / Xyz","atk":3300,"def":3300},"rarity":"R","img":"6387204","code":"28","tcg":735856,"grp":24822,"idx":27},
+    {"id":"029","section":"main","num":"029","printed":"GLVI-EN029","name":"Magical Mallet","ctype":"spell","keywords":"Normal Spell","stats":{"t":"Normal Spell"},"rarity":"R","img":"85852291","code":"29","tcg":735858,"grp":24822,"idx":28},
+    {"id":"030","section":"main","num":"030","printed":"GLVI-EN030","name":"Sacred Sword of Seven Stars","ctype":"spell","keywords":"Normal Spell","stats":{"t":"Normal Spell"},"rarity":"R","img":"45725480","code":"30","tcg":735859,"grp":24822,"idx":29},
+    {"id":"031","section":"main","num":"031","printed":"GLVI-EN031","name":"Trirealm Rift Hollows","ctype":"monster","keywords":"Trirealm Rift Psychic DARK Effect Monster","stats":{"a":"DARK","l":"Level 1","t":"Psychic / Effect","atk":100,"def":1000},"rarity":"UR","img":"35761342","code":"31","tcg":735860,"grp":24822,"idx":30},
+    {"id":"032","section":"main","num":"032","printed":"GLVI-EN032","name":"Trirealm Rift Heavens","ctype":"monster","keywords":"Trirealm Rift Psychic LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 2","t":"Psychic / Effect","atk":1200,"def":200},"rarity":"SR","img":"71155456","code":"32","tcg":735861,"grp":24822,"idx":31},
+    {"id":"033","section":"main","num":"033","printed":"GLVI-EN033","name":"Trirealm Rift Blizzards","ctype":"monster","keywords":"Trirealm Rift Psychic WATER Effect Monster","stats":{"a":"WATER","l":"Level 3","t":"Psychic / Effect","atk":300,"def":2000},"rarity":"R","img":"8540055","code":"33","tcg":735862,"grp":24822,"idx":32},
+    {"id":"034","section":"main","num":"034","printed":"GLVI-EN034","name":"Trirealm Rift Blaze","ctype":"monster","keywords":"Trirealm Rift Psychic FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 4","t":"Psychic / Effect","atk":1700,"def":400},"rarity":"R","img":"34645790","code":"34","tcg":735863,"grp":24822,"idx":33},
+    {"id":"035","section":"main","num":"035","printed":"GLVI-EN035","name":"Trirealm Rift Havocs","ctype":"monster","keywords":"Trirealm Rift Psychic LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 5","t":"Psychic / Effect","atk":1000,"def":2500},"rarity":"SR","img":"61033809","code":"35","tcg":735865,"grp":24822,"idx":34},
+    {"id":"036","section":"main","num":"036","printed":"GLVI-EN036","name":"Trirealm Rift Gorging Gorge","ctype":"monster","keywords":"Trirealm Rift Psychic EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 6","t":"Psychic / Effect","atk":2400,"def":1200},"rarity":"SR","img":"7428507","code":"36","tcg":735867,"grp":24822,"idx":35},
+    {"id":"037","section":"main","num":"037","printed":"GLVI-EN037","name":"Trirealm Rift Savage Storms","ctype":"monster","keywords":"Trirealm Rift Psychic WIND Effect Monster","stats":{"a":"WIND","l":"Level 7","t":"Psychic / Effect","atk":2100,"def":2800},"rarity":"UR","img":"33822112","code":"37","tcg":735869,"grp":24822,"idx":36},
+    {"id":"038","section":"main","num":"038","printed":"GLVI-EN038","name":"Trirealm Rift Darkness","ctype":"monster","keywords":"Trirealm Rift Psychic DARK Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Psychic / Effect","atk":3000,"def":2400},"rarity":"UR","img":"60811211","code":"38","tcg":735871,"grp":24822,"idx":37},
+    {"id":"039","section":"main","num":"039","printed":"GLVI-EN039","name":"Trirealm Rift Vilvortex","ctype":"spell","keywords":"Trirealm Rift Field Spell","stats":{"t":"Field Spell"},"rarity":"SR","img":"33700664","code":"39","tcg":735874,"grp":24822,"idx":38},
+    {"id":"040","section":"main","num":"040","printed":"GLVI-EN040","name":"Trirealm Rift Delectation","ctype":"spell","keywords":"Trirealm Rift Continuous Spell","stats":{"t":"Continuous Spell"},"rarity":"SR","img":"96205925","code":"40","tcg":735876,"grp":24822,"idx":39},
+    {"id":"041","section":"main","num":"041","printed":"GLVI-EN041","name":"Trirealm Rift Verdict","ctype":"trap","keywords":"Trirealm Rift Continuous Trap","stats":{"t":"Continuous Trap"},"rarity":"R","img":"65195679","code":"41","tcg":735877,"grp":24822,"idx":40},
+    {"id":"042","section":"main","num":"042","printed":"GLVI-EN042","name":"Gizmek Orochi, the Serpentron Sky Slasher","ctype":"monster","keywords":"Machine DARK Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Machine / Effect","atk":2450,"def":2450},"rarity":"R","img":"71197066","code":"42","tcg":735879,"grp":24822,"idx":41},
+    {"id":"043","section":"main","num":"043","printed":"GLVI-EN043","name":"Eater of Millions","ctype":"monster","keywords":"Fiend DARK Effect Monster","stats":{"a":"DARK","l":"Level 1","t":"Fiend / Effect","atk":-1,"def":-1},"rarity":"R","img":"63845230","code":"43","tcg":735880,"grp":24822,"idx":42},
+    {"id":"044","section":"main","num":"044","printed":"GLVI-EN044","name":"Pot of Desires","ctype":"spell","keywords":"Greed Normal Spell","stats":{"t":"Normal Spell"},"rarity":"R","img":"35261759","code":"44","tcg":735881,"grp":24822,"idx":43},
+    {"id":"045","section":"main","num":"045","printed":"GLVI-EN045","name":"Small World","ctype":"spell","keywords":"Normal Spell","stats":{"t":"Normal Spell"},"rarity":"R","img":"89558743","code":"45","tcg":735882,"grp":24822,"idx":44},
+    {"id":"046","section":"main","num":"046","printed":"GLVI-EN046","name":"Megazowler","ctype":"monster","keywords":"Dinosaur EARTH Normal Monster","stats":{"a":"EARTH","l":"Level 6","t":"Dinosaur / Normal","atk":1800,"def":2000},"rarity":"R","img":"75390004","code":"46","tcg":735883,"grp":24822,"idx":45},
+    {"id":"047","section":"main","num":"047","printed":"GLVI-EN047","name":"Labradorite Dragon","ctype":"monster","keywords":"Dragon DARK Normal Tuner Monster","stats":{"a":"DARK","l":"Level 6","t":"Dragon / Normal / Tuner","atk":0,"def":2400},"rarity":"R","img":"62514770","code":"47","tcg":735885,"grp":24822,"idx":46},
+    {"id":"048","section":"main","num":"048","printed":"GLVI-EN048","name":"Dipity","ctype":"monster","keywords":"Fiend LIGHT Normal Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Fiend / Normal","atk":0,"def":0},"rarity":"R","img":"46533533","code":"48","tcg":735887,"grp":24822,"idx":47},
+    {"id":"049","section":"main","num":"049","printed":"GLVI-EN049","name":"Mezuki","ctype":"monster","keywords":"Zombie EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 4","t":"Zombie / Effect","atk":1700,"def":800},"rarity":"R","img":"92826944","code":"49","tcg":735889,"grp":24822,"idx":48},
+    {"id":"050","section":"main","num":"050","printed":"GLVI-EN050","name":"Gozuki","ctype":"monster","keywords":"Zombie EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 4","t":"Zombie / Effect","atk":1700,"def":800},"rarity":"R","img":"52467217","code":"50","tcg":735890,"grp":24822,"idx":49},
+    {"id":"051","section":"main","num":"051","printed":"GLVI-EN051","name":"Flying Mary, the Wandering Ghost Ship","ctype":"monster","keywords":"Zombie WATER Link Monster","stats":{"a":"WATER","l":"Link 2","t":"Zombie / Link","atk":0},"rarity":"R","img":"95784714","code":"51","tcg":735892,"grp":24822,"idx":50},
+    {"id":"052","section":"main","num":"052","printed":"GLVI-EN052","name":"Delta of Invitation","ctype":"spell","keywords":"Field Spell","stats":{"t":"Field Spell"},"rarity":"R","img":"3129133","code":"52","tcg":735893,"grp":24822,"idx":51},
+    {"id":"053","section":"main","num":"053","printed":"GLVI-EN053","name":"Danger! Nessie!","ctype":"monster","keywords":"Danger! Aqua DARK Effect Monster","stats":{"a":"DARK","l":"Level 7","t":"Aqua / Effect","atk":1600,"def":2800},"rarity":"R","img":"70711847","code":"53","tcg":735894,"grp":24822,"idx":52},
+    {"id":"054","section":"main","num":"054","printed":"GLVI-EN054","name":"Number 7: Lucky Straight","ctype":"monster","keywords":"Fairy LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Fairy / Xyz","atk":700,"def":700},"rarity":"R","img":"82308875","code":"54","tcg":735895,"grp":24822,"idx":53},
+    {"id":"055","section":"main","num":"055","printed":"GLVI-EN055","name":"Mecha Phantom Beast Dracossack","ctype":"monster","keywords":"Mecha Phantom Beast Machine WIND Xyz Monster","stats":{"a":"WIND","l":"Rank 7","t":"Machine / Xyz","atk":2600,"def":2200},"rarity":"R","img":"22110647","code":"55","tcg":735897,"grp":24822,"idx":54},
+    {"id":"056","section":"main","num":"056","printed":"GLVI-EN056","name":"Number 74: Master of Blades","ctype":"monster","keywords":"Psychic EARTH Xyz Monster","stats":{"a":"EARTH","l":"Rank 7","t":"Psychic / Xyz","atk":2700,"def":2100},"rarity":"R","img":"16037007","code":"56","tcg":735898,"grp":24822,"idx":55},
+    {"id":"057","section":"main","num":"057","printed":"GLVI-EN057","name":"Gren Maju Da Eiza","ctype":"monster","keywords":"Maju Fiend FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 3","t":"Fiend / Effect","atk":-1,"def":-1},"rarity":"R","img":"36584821","code":"57","tcg":735900,"grp":24822,"idx":56},
+    {"id":"058","section":"main","num":"058","printed":"GLVI-EN058","name":"Glife the Phantom Bird","ctype":"monster","keywords":"Golden Castle of Stromberg Winged Beast WIND Effect Monster","stats":{"a":"WIND","l":"Level 4","t":"Winged Beast / Effect","atk":1500,"def":1500},"rarity":"R","img":"899287","code":"58","tcg":735902,"grp":24822,"idx":57},
+    {"id":"059","section":"main","num":"059","printed":"GLVI-EN059","name":"Emergency Teleport","ctype":"spell","keywords":"Quick-Play Spell","stats":{"t":"Quick-Play Spell"},"rarity":"R","img":"67723438","code":"59","tcg":735903,"grp":24822,"idx":58},
+    {"id":"060","section":"main","num":"060","printed":"GLVI-EN060","name":"Golden Castle of Stromberg","ctype":"spell","keywords":"Golden Castle of Stromberg Field Spell","stats":{"t":"Field Spell"},"rarity":"R","img":"72283691","code":"60","tcg":735905,"grp":24822,"idx":59},
+    {"id":"002-sr","section":"r-sr","num":"002","printed":"GLVI-EN002","name":"Zenet Revelator Amenhotep","ctype":"monster","keywords":"Zenet Zombie LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Zombie / Effect","atk":0,"def":1500},"rarity":"SR","img":"10007434","badge":"SR","variant":"Super Rare","code":"SR2","tcg":735807,"grp":24822,"idx":60},
+    {"id":"006-sr","section":"r-sr","num":"006","printed":"GLVI-EN006","name":"Pere-Zenet Em Heru","ctype":"spell","keywords":"Zenet Field Spell","stats":{"t":"Field Spell"},"rarity":"SR","img":"46273941","badge":"SR","variant":"Super Rare","code":"SR6","tcg":735816,"grp":24822,"idx":61},
+    {"id":"009-sr","section":"r-sr","num":"009","printed":"GLVI-EN009","name":"Amduat Zenet","ctype":"trap","keywords":"Zenet Normal Trap","stats":{"t":"Normal Trap"},"rarity":"SR","img":"45151304","badge":"SR","variant":"Super Rare","code":"SR9","tcg":735822,"grp":24822,"idx":62},
+    {"id":"010-sr","section":"r-sr","num":"010","printed":"GLVI-EN010","name":"Zenet Cataract","ctype":"trap","keywords":"Zenet Normal Trap","stats":{"t":"Normal Trap"},"rarity":"SR","img":"12555008","badge":"SR","variant":"Super Rare","code":"SR10","tcg":735824,"grp":24822,"idx":63},
+    {"id":"011-sr","section":"r-sr","num":"011","printed":"GLVI-EN011","name":"Zenet Thunder Fall","ctype":"trap","keywords":"Zenet Counter Trap","stats":{"t":"Counter Trap"},"rarity":"SR","img":"48940617","badge":"SR","variant":"Super Rare","code":"SR11","tcg":735826,"grp":24822,"idx":64},
+    {"id":"020-sr","section":"r-sr","num":"020","printed":"GLVI-EN020","name":"Kulshe, the Beacon of Raise Moon","ctype":"monster","keywords":"Raise Moon Dragon FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 7","t":"Dragon / Effect","atk":2800,"def":700},"rarity":"SR","img":"10611873","badge":"SR","variant":"Super Rare","code":"SR20","tcg":735841,"grp":24822,"idx":65},
+    {"id":"026-sr","section":"r-sr","num":"026","printed":"GLVI-EN026","name":"The Bright Lights of Raise Moon","ctype":"trap","keywords":"Raise Moon Normal Trap","stats":{"t":"Normal Trap"},"rarity":"SR","img":"9362643","badge":"SR","variant":"Super Rare","code":"SR26","tcg":735854,"grp":24822,"idx":66},
+    {"id":"028-sr","section":"r-sr","num":"028","printed":"GLVI-EN028","name":"Number C6: Chronomaly Chaos Atlandis","ctype":"monster","keywords":"Chaos Machine LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Machine / Xyz","atk":3300,"def":3300},"rarity":"SR","img":"6387204","badge":"SR","variant":"Super Rare","code":"SR28","tcg":735857,"grp":24822,"idx":67},
+    {"id":"034-sr","section":"r-sr","num":"034","printed":"GLVI-EN034","name":"Trirealm Rift Blaze","ctype":"monster","keywords":"Trirealm Rift Psychic FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 4","t":"Psychic / Effect","atk":1700,"def":400},"rarity":"SR","img":"34645790","badge":"SR","variant":"Super Rare","code":"SR34","tcg":735864,"grp":24822,"idx":68},
+    {"id":"041-sr","section":"r-sr","num":"041","printed":"GLVI-EN041","name":"Trirealm Rift Verdict","ctype":"trap","keywords":"Trirealm Rift Continuous Trap","stats":{"t":"Continuous Trap"},"rarity":"SR","img":"65195679","badge":"SR","variant":"Super Rare","code":"SR41","tcg":735878,"grp":24822,"idx":69},
+    {"id":"046-sr","section":"r-sr","num":"046","printed":"GLVI-EN046","name":"Megazowler","ctype":"monster","keywords":"Dinosaur EARTH Normal Monster","stats":{"a":"EARTH","l":"Level 6","t":"Dinosaur / Normal","atk":1800,"def":2000},"rarity":"SR","img":"75390004","badge":"SR","variant":"Super Rare","code":"SR46","tcg":735884,"grp":24822,"idx":70},
+    {"id":"047-sr","section":"r-sr","num":"047","printed":"GLVI-EN047","name":"Labradorite Dragon","ctype":"monster","keywords":"Dragon DARK Normal Tuner Monster","stats":{"a":"DARK","l":"Level 6","t":"Dragon / Normal / Tuner","atk":0,"def":2400},"rarity":"SR","img":"62514770","badge":"SR","variant":"Super Rare","code":"SR47","tcg":735886,"grp":24822,"idx":71},
+    {"id":"048-sr","section":"r-sr","num":"048","printed":"GLVI-EN048","name":"Dipity","ctype":"monster","keywords":"Fiend LIGHT Normal Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Fiend / Normal","atk":0,"def":0},"rarity":"SR","img":"46533533","badge":"SR","variant":"Super Rare","code":"SR48","tcg":735888,"grp":24822,"idx":72},
+    {"id":"050-sr","section":"r-sr","num":"050","printed":"GLVI-EN050","name":"Gozuki","ctype":"monster","keywords":"Zombie EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 4","t":"Zombie / Effect","atk":1700,"def":800},"rarity":"SR","img":"52467217","badge":"SR","variant":"Super Rare","code":"SR50","tcg":735891,"grp":24822,"idx":73},
+    {"id":"054-sr","section":"r-sr","num":"054","printed":"GLVI-EN054","name":"Number 7: Lucky Straight","ctype":"monster","keywords":"Fairy LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Fairy / Xyz","atk":700,"def":700},"rarity":"SR","img":"82308875","badge":"SR","variant":"Super Rare","code":"SR54","tcg":735896,"grp":24822,"idx":74},
+    {"id":"056-sr","section":"r-sr","num":"056","printed":"GLVI-EN056","name":"Number 74: Master of Blades","ctype":"monster","keywords":"Psychic EARTH Xyz Monster","stats":{"a":"EARTH","l":"Rank 7","t":"Psychic / Xyz","atk":2700,"def":2100},"rarity":"SR","img":"16037007","badge":"SR","variant":"Super Rare","code":"SR56","tcg":735899,"grp":24822,"idx":75},
+    {"id":"057-sr","section":"r-sr","num":"057","printed":"GLVI-EN057","name":"Gren Maju Da Eiza","ctype":"monster","keywords":"Maju Fiend FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 3","t":"Fiend / Effect","atk":-1,"def":-1},"rarity":"SR","img":"36584821","badge":"SR","variant":"Super Rare","code":"SR57","tcg":735901,"grp":24822,"idx":76},
+    {"id":"059-sr","section":"r-sr","num":"059","printed":"GLVI-EN059","name":"Emergency Teleport","ctype":"spell","keywords":"Quick-Play Spell","stats":{"t":"Quick-Play Spell"},"rarity":"SR","img":"67723438","badge":"SR","variant":"Super Rare","code":"SR59","tcg":735904,"grp":24822,"idx":77},
+    {"id":"001-cr","section":"r-cr","num":"001","printed":"GLVI-EN001","name":"Zenet Revelator Nefertari","ctype":"monster","keywords":"Zenet Zombie LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Zombie / Effect","atk":0,"def":1000},"rarity":"CR","img":"84512726","badge":"CR","variant":"Collector’s Rare","code":"CR1","tcg":735804,"grp":24822,"idx":78},
+    {"id":"003-cr","section":"r-cr","num":"003","printed":"GLVI-EN003","name":"Zenet-Nakhte Sphinx","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 12","t":"Zombie / Ritual / Effect","atk":5000,"def":2500},"rarity":"CR","img":"47095439","badge":"CR","variant":"Collector’s Rare","code":"CR3","tcg":735809,"grp":24822,"idx":79},
+    {"id":"004-cr","section":"r-cr","num":"004","printed":"GLVI-EN004","name":"Tau-Zenet Adjat","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Zombie / Ritual / Effect","atk":3200,"def":2500},"rarity":"CR","img":"73490148","badge":"CR","variant":"Collector’s Rare","code":"CR4","tcg":735812,"grp":24822,"idx":80},
+    {"id":"005-cr","section":"r-cr","num":"005","printed":"GLVI-EN005","name":"Zenet-Mose Nekhbet","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 6","t":"Zombie / Ritual / Effect","atk":2800,"def":1500},"rarity":"CR","img":"10884847","badge":"CR","variant":"Collector’s Rare","code":"CR5","tcg":735814,"grp":24822,"idx":81},
+    {"id":"008-cr","section":"r-cr","num":"008","printed":"GLVI-EN008","name":"Return Journey to the Light \"Zenet\"","ctype":"spell","keywords":"Zenet Normal Spell","stats":{"t":"Normal Spell"},"rarity":"CR","img":"9762295","badge":"CR","variant":"Collector’s Rare","code":"CR8","tcg":735820,"grp":24822,"idx":82},
+    {"id":"016-cr","section":"r-cr","num":"016","printed":"GLVI-EN016","name":"Cielo, the Veil of Raise Moon","ctype":"monster","keywords":"Raise Moon Spellcaster LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 7","t":"Spellcaster / Effect","atk":2100,"def":2100},"rarity":"CR","img":"75934716","badge":"CR","variant":"Collector’s Rare","code":"CR16","tcg":735832,"grp":24822,"idx":83},
+    {"id":"019-cr","section":"r-cr","num":"019","printed":"GLVI-EN019","name":"Sharna, the Blade of Raise Moon","ctype":"monster","keywords":"Raise Moon Warrior WIND Effect Monster","stats":{"a":"WIND","l":"Level 7","t":"Warrior / Effect","atk":2800,"def":1400},"rarity":"CR","img":"74212164","badge":"CR","variant":"Collector’s Rare","code":"CR19","tcg":735839,"grp":24822,"idx":84},
+    {"id":"020-cr","section":"r-cr","num":"020","printed":"GLVI-EN020","name":"Kulshe, the Beacon of Raise Moon","ctype":"monster","keywords":"Raise Moon Dragon FIRE Effect Monster","stats":{"a":"FIRE","l":"Level 7","t":"Dragon / Effect","atk":2800,"def":700},"rarity":"CR","img":"10611873","badge":"CR","variant":"Collector’s Rare","code":"CR20","tcg":735842,"grp":24822,"idx":85},
+    {"id":"023-cr","section":"r-cr","num":"023","printed":"GLVI-EN023","name":"Squeeze, the Full Moon of Raise Moon - JACKPOT!","ctype":"monster","keywords":"Raise Moon Machine LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Machine / Xyz","atk":1400,"def":2800},"rarity":"CR","img":"9484285","badge":"CR","variant":"Collector’s Rare","code":"CR23","tcg":735848,"grp":24822,"idx":86},
+    {"id":"025-cr","section":"r-cr","num":"025","printed":"GLVI-EN025","name":"Raise Moon - The City that Never Sleeps","ctype":"spell","keywords":"Raise Moon Continuous Spell","stats":{"t":"Continuous Spell"},"rarity":"CR","img":"72978038","badge":"CR","variant":"Collector’s Rare","code":"CR25","tcg":735852,"grp":24822,"idx":87},
+    {"id":"035-cr","section":"r-cr","num":"035","printed":"GLVI-EN035","name":"Trirealm Rift Havocs","ctype":"monster","keywords":"Trirealm Rift Psychic LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 5","t":"Psychic / Effect","atk":1000,"def":2500},"rarity":"CR","img":"61033809","badge":"CR","variant":"Collector’s Rare","code":"CR35","tcg":735866,"grp":24822,"idx":88},
+    {"id":"036-cr","section":"r-cr","num":"036","printed":"GLVI-EN036","name":"Trirealm Rift Gorging Gorge","ctype":"monster","keywords":"Trirealm Rift Psychic EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 6","t":"Psychic / Effect","atk":2400,"def":1200},"rarity":"CR","img":"7428507","badge":"CR","variant":"Collector’s Rare","code":"CR36","tcg":735868,"grp":24822,"idx":89},
+    {"id":"037-cr","section":"r-cr","num":"037","printed":"GLVI-EN037","name":"Trirealm Rift Savage Storms","ctype":"monster","keywords":"Trirealm Rift Psychic WIND Effect Monster","stats":{"a":"WIND","l":"Level 7","t":"Psychic / Effect","atk":2100,"def":2800},"rarity":"CR","img":"33822112","badge":"CR","variant":"Collector’s Rare","code":"CR37","tcg":735870,"grp":24822,"idx":90},
+    {"id":"038-cr","section":"r-cr","num":"038","printed":"GLVI-EN038","name":"Trirealm Rift Darkness","ctype":"monster","keywords":"Trirealm Rift Psychic DARK Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Psychic / Effect","atk":3000,"def":2400},"rarity":"CR","img":"60811211","badge":"CR","variant":"Collector’s Rare","code":"CR38","tcg":735872,"grp":24822,"idx":91},
+    {"id":"039-cr","section":"r-cr","num":"039","printed":"GLVI-EN039","name":"Trirealm Rift Vilvortex","ctype":"spell","keywords":"Trirealm Rift Field Spell","stats":{"t":"Field Spell"},"rarity":"CR","img":"33700664","badge":"CR","variant":"Collector’s Rare","code":"CR39","tcg":735875,"grp":24822,"idx":92},
+    {"id":"001-str","section":"r-str","num":"001","printed":"GLVI-EN001","name":"Zenet Revelator Nefertari","ctype":"monster","keywords":"Zenet Zombie LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 4","t":"Zombie / Effect","atk":0,"def":1000},"rarity":"StR","img":"84512726","badge":"StR","variant":"Starlight Rare","code":"STR1","tcg":735805,"grp":24822,"idx":93},
+    {"id":"003-str","section":"r-str","num":"003","printed":"GLVI-EN003","name":"Zenet-Nakhte Sphinx","ctype":"monster","keywords":"Zenet Zombie DARK Ritual Effect Monster","stats":{"a":"DARK","l":"Level 12","t":"Zombie / Ritual / Effect","atk":5000,"def":2500},"rarity":"StR","img":"47095439","badge":"StR","variant":"Starlight Rare","code":"STR3","tcg":735810,"grp":24822,"idx":94},
+    {"id":"007-str","section":"r-str","num":"007","printed":"GLVI-EN007","name":"Zenet Per Aarkh","ctype":"spell","keywords":"Zenet Normal Spell","stats":{"t":"Normal Spell"},"rarity":"StR","img":"72278590","badge":"StR","variant":"Starlight Rare","code":"STR7","tcg":735818,"grp":24822,"idx":95},
+    {"id":"016-str","section":"r-str","num":"016","printed":"GLVI-EN016","name":"Cielo, the Veil of Raise Moon","ctype":"monster","keywords":"Raise Moon Spellcaster LIGHT Effect Monster","stats":{"a":"LIGHT","l":"Level 7","t":"Spellcaster / Effect","atk":2100,"def":2100},"rarity":"StR","img":"75934716","badge":"StR","variant":"Starlight Rare","code":"STR16","tcg":735833,"grp":24822,"idx":96},
+    {"id":"017-str","section":"r-str","num":"017","printed":"GLVI-EN017","name":"Carol, the Elegance of Raise Moon","ctype":"monster","keywords":"Raise Moon Zombie DARK Effect Monster","stats":{"a":"DARK","l":"Level 7","t":"Zombie / Effect","atk":1400,"def":1400},"rarity":"StR","img":"11333460","badge":"StR","variant":"Starlight Rare","code":"STR17","tcg":735835,"grp":24822,"idx":97},
+    {"id":"018-str","section":"r-str","num":"018","printed":"GLVI-EN018","name":"Lapi, the Wings of Raise Moon","ctype":"monster","keywords":"Raise Moon Beast EARTH Effect Monster","stats":{"a":"EARTH","l":"Level 7","t":"Beast / Effect","atk":700,"def":2100},"rarity":"StR","img":"47828069","badge":"StR","variant":"Starlight Rare","code":"STR18","tcg":735837,"grp":24822,"idx":98},
+    {"id":"021-str","section":"r-str","num":"021","printed":"GLVI-EN021","name":"Squeeze, the New Moon of Raise Moon","ctype":"monster","keywords":"Raise Moon Aqua WATER Effect Monster","stats":{"a":"WATER","l":"Level 7","t":"Aqua / Effect","atk":700,"def":1400},"rarity":"StR","img":"47605577","badge":"StR","variant":"Starlight Rare","code":"STR21","tcg":735844,"grp":24822,"idx":99},
+    {"id":"022-str","section":"r-str","num":"022","printed":"GLVI-EN022","name":"Cielo, the Night Sky of Raise Moon - No More Bets!","ctype":"monster","keywords":"Raise Moon Spellcaster LIGHT Xyz Monster","stats":{"a":"LIGHT","l":"Rank 7","t":"Spellcaster / Xyz","atk":2100,"def":2100},"rarity":"StR","img":"73090586","badge":"StR","variant":"Starlight Rare","code":"STR22","tcg":735846,"grp":24822,"idx":100},
+    {"id":"024-str","section":"r-str","num":"024","printed":"GLVI-EN024","name":"Stars of Raise Moon","ctype":"spell","keywords":"Raise Moon Normal Spell","stats":{"t":"Normal Spell"},"rarity":"StR","img":"46983930","badge":"StR","variant":"Starlight Rare","code":"STR24","tcg":735850,"grp":24822,"idx":101},
+    {"id":"038-str","section":"r-str","num":"038","printed":"GLVI-EN038","name":"Trirealm Rift Darkness","ctype":"monster","keywords":"Trirealm Rift Psychic DARK Effect Monster","stats":{"a":"DARK","l":"Level 8","t":"Psychic / Effect","atk":3000,"def":2400},"rarity":"StR","img":"60811211","badge":"StR","variant":"Starlight Rare","code":"STR38","tcg":735873,"grp":24822,"idx":102}
+  ]
+}

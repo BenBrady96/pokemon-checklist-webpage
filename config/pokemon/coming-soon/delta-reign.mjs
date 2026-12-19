@@ -3,12 +3,13 @@ export default {
   released: '2026-11-06',
   releaseSource: 'announce',
   published: '2026-10-12',
-  updated: '2026-11-04',
+  updated: '2026-12-19',
   fullList: true,
   dates: [
     { date: '2026-10-24', text: 'Build &amp; Battle Boxes go on sale at select Play! Pokémon stores, for Prerelease events.', source: 'prerelease' },
     { date: '2026-11-05', text: 'Delta Reign is playable in Pokémon TCG Live on iOS, Android, macOS and Windows.', source: 'press' },
     { date: '2026-11-06', text: 'Release day: Delta Reign booster packs and products go on sale.', source: 'announce' },
+    { date: '2027-02-12', text: 'The Mega Rayquaza ex Premium Tournament Collection goes on sale.', source: 'tcgplayer' },
   ],
   about: [
     'Delta Reign is a Mega Evolution series expansion with the set code ME06 [expansion][tcgplayer]. The Pokémon Company says it has more than 135 cards, including more than 20 Trainer cards and more than 35 Pokémon and Trainer cards with special illustrations [expansion]. TCGplayer’s pre-release listing has 141 cards: 103 in the main set and 38 numbered above it [tcgplayer]. Serebii lists the same 141 [serebii]. Names and rarities in TCGplayer’s listing can still change until release [tcgplayer].',
@@ -159,6 +160,7 @@ export default {
     { num: 141, name: 'Mega Rayquaza ex', source: 'tcgplayer' },
   ],
   productsSource: 'tcgplayer',
+  productGroups: [2374],
   products: [
     { tcg: 712099, name: 'Booster Pack', contents: '10 random cards.' },
     { tcg: 712112, name: 'Sleeved Booster Pack', contents: '10 random cards, in a sleeve with a cardboard guard.' },
@@ -173,6 +175,7 @@ export default {
     { tcg: 712102, name: 'Elite Trainer Box', contents: '9 booster packs, 65 card sleeves, 45 Energy cards, a player’s guide, 6 damage-counter dice, a coin-flip die, 2 condition markers, a box with 4 dividers and a Pokémon TCG Live code card.' },
     { tcg: 712104, name: 'Pokémon Center Elite Trainer Box', contents: '11 booster packs, each with a Basic Energy, plus the same accessories as the Elite Trainer Box. A Pokémon Center exclusive.' },
     { tcg: 712094, name: 'Booster Box', contents: '36 booster packs.' },
+    { tcg: 739092, name: 'Mega Rayquaza ex Premium Tournament Collection', contents: 'A foil Mega Rayquaza ex promo card, foil promo cards of Zinnia’s Trust, Adventure Lantern and Mega Rayquaza Cap, the 2 cards that make up the Legendary Summit Stadium, 65 Dragon Shield card sleeves in a box, a Dragon Shield deck box, a coin, 8 booster packs and a Pokémon TCG Live code card. Out 12 February 2027.' },
   ],
   japanese: [
     'In Japan, Storm Emeralda (M6) came out on 31 July 2026. Like Delta Reign, it’s the sixth set of the Mega Evolution era and is built around Mega Rayquaza [serebii-jp][serebii]. Bulbagarden reports that Delta Reign features cards from Storm Emeralda [bulbagarden].',

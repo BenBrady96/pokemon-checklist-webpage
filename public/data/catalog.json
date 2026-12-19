@@ -6108,6 +6108,32 @@
       "logo": "img/sets/pokemon/southern-islands/logo.webp"
     },
     {
+      "id": "yugioh/glorious-victors",
+      "game": "yugioh",
+      "slug": "glorious-victors",
+      "name": "Glorious Victors",
+      "series": "SEVENS & GO RUSH!!",
+      "kind": "expansion",
+      "code": "GLVI",
+      "syncKey": "YGLVI",
+      "released": "2026-12-03",
+      "total": 60,
+      "tiers": [
+        {
+          "id": "standard",
+          "label": "Standard",
+          "count": 60
+        },
+        {
+          "id": "master",
+          "label": "Master",
+          "count": 103
+        }
+      ],
+      "defaultTier": "master",
+      "logo": "img/sets/yugioh/glorious-victors/logo.webp"
+    },
+    {
       "id": "yugioh/beyond-the-brave",
       "game": "yugioh",
       "slug": "beyond-the-brave",
@@ -18239,17 +18265,17 @@
       "code": "P2010",
       "syncKey": "YP2010",
       "released": "2010-01-01",
-      "total": 45,
+      "total": 46,
       "tiers": [
         {
           "id": "standard",
           "label": "Standard",
-          "count": 45
+          "count": 46
         },
         {
           "id": "master",
           "label": "Master",
-          "count": 51
+          "count": 53
         }
       ],
       "defaultTier": "master",

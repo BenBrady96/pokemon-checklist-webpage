@@ -122,7 +122,8 @@ async function priceCollection(entry, { updated, rates, guide }) {
 }
 
 async function priceSealed(entry, { updated, rates }) {
-  const groups = await Promise.all(entry.tcgplayer.map((id) => loadGroup(id, entry.game)));
+  const ids = [...new Set([...entry.tcgplayer, ...(entry.guide.productGroups || [])])];
+  const groups = await Promise.all(ids.map((id) => loadGroup(id, entry.game)));
   const rows = groups.flatMap((g) => g.prices);
   const products = {};
   let priced = 0;

@@ -4,7 +4,7 @@ export default {
   releaseWindow: { short: 'Q2 2027', long: 'in the second quarter of 2027 (April to June)' },
   releaseSource: 'official',
   published: '2026-10-28',
-  updated: '2026-10-28',
+  updated: '2026-12-19',
   dates: [
     { date: '2026-08-14', text: 'Cosmic Quest is announced at the Disney Lorcana panel at D23 2026.', source: 'd23' },
   ],
