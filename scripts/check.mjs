@@ -201,7 +201,7 @@ const KEY_PREFIX = { yugioh: 'Y', lorcana: 'I' };
 const prefixFits = (game, key) => Object.entries(KEY_PREFIX).every(([g, prefix]) => (g === game) === key.toUpperCase().startsWith(prefix));
 const launchStep = (entry) => {
   if (entry.game === 'lorcana') return `When LorcanaJSON lists its cards, move it from UPCOMING into the set list in config/lorcana/sets.mjs and run npm run sets -- --only ${entry.id}`;
-  if (entry.game === 'yugioh') return `When YGOPRODeck lists its cards, add launch: true to its UPCOMING entry in config/yugioh/sets.mjs and follow Adding Yu-Gi-Oh! sets in DEVELOPMENT.md`;
+  if (entry.game === 'yugioh') return `When YGOPRODeck lists its cards, add launch: true to its UPCOMING entry in config/yugioh/sets.mjs and follow the launch-set skill in .claude/skills`;
   if (entry.source === 'tcgplayer') return `When TCGplayer lists its cards, move it from UPCOMING to HAND in config/pokemon/sets.mjs with its group in tcgplayer and run npm run sets -- --only ${entry.slug}`;
   return `When TCGdex has ${entry.tcgdex}, move it from UPCOMING to HAND in config/pokemon/sets.mjs and run npm run sets -- --only ${entry.slug}`;
 };
