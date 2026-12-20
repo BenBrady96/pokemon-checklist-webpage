@@ -4,6 +4,7 @@ export const shortName = 'Lorcana';
 export const CARDMARKET = 'Lorcana';
 export const tagline = 'Trading Card Game';
 export const CARD_ASPECT = 63 / 88;
+export const CARD_MM = [63, 88];
 export const SCAN_SEARCH = 'Card name or number, e.g. Stitch or 21/204';
 export const SERIES_NOUN = 'year';
 export const VARIANT_NOUN = ['foil', 'foils'];

@@ -714,6 +714,81 @@ if (meg) {
 }
 
 {
+  const { placeholderCards, placeholderPdf, cardSize, PER_SHEET } = await import('../public/js/core/placeholders.js');
+  const { unprintable, cleanText, num, MM } = await import('../public/js/core/pdf.js');
+  const bytesOf = (parts) => Buffer.concat(parts.map((p) => Buffer.from(p))).toString('latin1');
+  const pdfReads = (pdf) => {
+    const start = Number(/startxref\n(\d+)\n%%EOF\n$/.exec(pdf)?.[1]);
+    const head = /^xref\n0 (\d+)\n/.exec(pdf.slice(start));
+    if (!pdf.startsWith('%PDF-1.4\n') || !head) return false;
+    const entries = pdf.slice(start + head[0].length).split('\n').slice(1, Number(head[1]));
+    return entries.length === Number(head[1]) - 1 && entries.every((line, i) => pdf.startsWith(`${i + 1} 0 obj\n`, Number(line.slice(0, 10))));
+  };
+  const sample = (game, id) => models.get(id) || [...models.values()].find((m) => m.game.id === game && m.cards.length > PER_SHEET);
+  for (const [game, id] of [['pokemon', 'pokemon/151'], ['yugioh', 'yugioh/legend-of-blue-eyes-white-dragon'], ['lorcana', 'lorcana/azurite-sea']]) {
+    const model = sample(game, id);
+    if (!model) continue;
+    const cards = placeholderCards(model, { tier: 'grand', which: 'every' });
+    const { parts, sheets } = placeholderPdf({ game: model.game, cards, style: 'outline', title: model.name, heading: model.name });
+    const pdf = bytesOf(parts);
+    const [cw, ch] = cardSize(model.game);
+    check(pdfReads(pdf), `${model.id}: the placeholder PDF’s cross-reference table points at every object`);
+    check(sheets === Math.ceil(cards.length / PER_SHEET) && (pdf.match(/\/Type \/Page /g) || []).length === sheets, `${model.id}: ${cards.length} placeholders make ${Math.ceil(cards.length / PER_SHEET)} sheets (got ${sheets})`);
+    check(pdf.includes('/MediaBox [0 0 595.28 841.89]'), `${model.id}: placeholder sheets are A4`);
+    const cuts = [...(/\[3 2\] 0 d\n([^Q]*)Q\n/.exec(pdf)?.[1] || '').matchAll(/(\S+) (\S+) m (\S+) (\S+) l S/g)].map((m) => m.slice(1).map(Number));
+    const spaced = (values, mm) => {
+      const at = [...new Set(values)].sort((a, b) => a - b);
+      return at.length === 4 && at.slice(1).every((v, i) => Math.abs(v - at[i] - mm * MM) < 0.05);
+    };
+    const across = spaced(cuts.filter(([x1, , x2]) => x1 === x2).map(([x1]) => x1), cw);
+    const down = spaced(cuts.filter(([, y1, , y2]) => y1 === y2).map(([, y1]) => y1), ch);
+    check(across && down && (pdf.match(/\/F4 10 Tf/g) || []).length >= 8, `${model.id}: placeholders are ${cw} × ${ch} mm, with dashed cut lines and scissors`);
+    const picture = { key: 'check', bytes: new Uint8Array([255, 216, 255, 217]), width: 4, height: 5 };
+    const pictured = bytesOf(placeholderPdf({ game: model.game, cards: cards.slice(0, 1), style: 'picture', images: new Map([[cards[0].card.id, picture]]), title: model.name, heading: model.name }).parts);
+    check(pictured.includes(`q ${num(cw * MM)} 0 0 ${num(ch * MM)} `) && pictured.includes('/DCTDecode'), `${model.id}: a card picture fills its ${cw} × ${ch} mm placeholder`);
+  }
+  check(String(cardSize(GAMES.pokemon)) === '63,88' && (!GAMES.yugioh || String(cardSize(GAMES.yugioh)) === '59,86'), 'placeholders use each game’s card size');
+
+  const pokemon = models.get('pokemon/151');
+  if (pokemon) {
+    for (const pockets of [4, 9, 12]) {
+      const loose = placeholderCards(pokemon, { tier: 'master', which: 'every', pockets });
+      const starts = loose.filter((p, i) => i && p.card.section !== loose[i - 1].card.section);
+      check(starts.length && starts.every((p) => p.pocket === 1 && p.page === loose[loose.indexOf(p) - 1].page + 1), `placeholders: each section starts a new page with ${pockets} pockets`);
+      const filled = placeholderCards(pokemon, { tier: 'master', which: 'every', pockets, fillGaps: true });
+      check(filled.every((p, i) => p.page === 1 + Math.floor(i / pockets) && p.pocket === (i % pockets) + 1), `placeholders: Fill gaps runs the sections straight on with ${pockets} pockets`);
+    }
+    const every = placeholderCards(pokemon, { tier: 'master', which: 'every' });
+    const owned = new Set(every.filter((_, i) => i % 3 === 0).map((p) => p.card.id));
+    const missing = placeholderCards(pokemon, { tier: 'master', which: 'missing', owned: (card) => owned.has(card.id) });
+    const where = new Map(every.map((p) => [p.card.id, `${p.page}/${p.pocket}`]));
+    check(missing.length === every.length - owned.size && missing.every((p) => !owned.has(p.card.id) && where.get(p.card.id) === `${p.page}/${p.pocket}`), 'placeholders: Missing cards leaves out owned cards and keeps each card’s binder pocket');
+    check(every.filter((p) => p.card.variant).every((p) => p.card.variantText), 'placeholders: reverse holos say so');
+  }
+  const thirty = models.get('pokemon/30th-celebration');
+  if (thirty) {
+    const ordered = placeholderCards(thirty, { tier: 'master', which: 'every', order: ['classic', 'main', 'secret'] });
+    check(ordered[0]?.card.section === 'classic' && ordered[0].page === 1, '30th Celebration: placeholders follow a saved section order');
+  }
+
+  const unknown = new Map();
+  const note = (where, text) => {
+    for (const ch of unprintable(text)) if (!unknown.has(ch)) unknown.set(ch, where);
+  };
+  const empty = [];
+  for (const [id, model] of models) {
+    note(id, model.name);
+    for (const card of model.cards) {
+      for (const text of [card.name, card.numberText, card.rarityName, card.variantText]) note(`${id} ${card.id}`, text);
+      if (!cleanText(card.name)) empty.push(`${id} ${card.id}`);
+    }
+  }
+  for (const game of Object.values(GAMES)) note(game.id, game.disclaimer);
+  check(!unknown.size, `placeholder PDFs can write every card name and number (add these to public/js/core/pdf.js): ${[...unknown].map(([ch, where]) => `${ch} U+${ch.codePointAt(0).toString(16).toUpperCase()} in ${where}`).join(', ')}`);
+  check(!empty.length, `placeholder PDFs need something left of each card name: ${empty.slice(0, 6).join(', ')}`);
+}
+
+{
   const { wantsName, nameCandidates, sealedPrefixes, resolveExpansions, indexProducts, lineForCard, nameIndex, nameLines, sameCard, sharedProducts } = await import('./lib/wants.mjs');
   const { wantsBlocks, cardsIn, chunkLines, WANTS_LIMIT } = await import('../public/js/core/wants.js');
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

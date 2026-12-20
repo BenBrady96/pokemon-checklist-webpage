@@ -4,6 +4,7 @@ export const shortName = 'Yu-Gi-Oh!';
 export const CARDMARKET = 'YuGiOh';
 export const tagline = 'Trading Card Game';
 export const CARD_ASPECT = 59 / 86;
+export const CARD_MM = [59, 86];
 export const SCAN_SEARCH = 'Card name or set code, e.g. Dark Magician or LOB-005';
 export const VERSION_BY_RARITY = true;
 export const VARIANT_NOUN = ['other rarity', 'other rarities'];

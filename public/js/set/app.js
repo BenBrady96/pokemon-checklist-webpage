@@ -567,6 +567,18 @@ const actions = {
   },
 };
 
+function openPlaceholderSheet() {
+  const p = store.getPrefs();
+  import('../shared/placeholders.js').then((m) => m.openPlaceholders({
+    collection: COLLECTION,
+    tier: p.tier,
+    pockets: p.pockets,
+    fillGaps: p.fillGaps,
+    order: store.getSectionOrder(),
+    owned: (card) => store.getQty(card.id) > 0,
+  }));
+}
+
 function openScanner() {
   const inView = COLLECTION.isView
     ? { game: html.dataset.game, route: (set, cardId) => COLLECTION.cards.find((c) => COLLECTION.viewSets[c.s].id === set && c.c === cardId)?.id || null }
@@ -603,6 +615,7 @@ function openNamed(requested) {
   if (name === 'scan') return openScanner();
   if (name === 'export') return openExport();
   if (name === 'wants') return openWants();
+  if (name === 'placeholders') return openPlaceholderSheet();
   if (name === 'list' && viewChrome) {
     viewChrome.prepareViewShare();
     name = 'view-share';

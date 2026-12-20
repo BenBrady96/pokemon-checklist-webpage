@@ -80,6 +80,7 @@ export function buildCollection(raw, { game, colors = {}, imageBase = '', remote
       imageId: c.img || c.id,
       rarityName: typed ? `${capitalise(c.type)} Energy` : rarity.name,
       rarityShort: `${rarity.short || rarity.name}${variantText ? ` · ${variantText}` : ''}`,
+      variantText,
       rarityIcon: typed ? `e-${c.type}` : rarity.icon,
       rarityAbbr: rarity.abbr || '',
       rarityTone: rarity.tone || '',

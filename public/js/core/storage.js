@@ -53,6 +53,7 @@ const DEFAULT_PREFS = {
   sort: 'set',
   pockets: 9,
   fillGaps: false,
+  placeholderStyle: 'picture',
   dim: true,
   theme: 'system',
   tipSeen: false,

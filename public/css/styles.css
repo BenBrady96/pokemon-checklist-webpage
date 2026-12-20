@@ -1558,6 +1558,16 @@ a.menu__item { color: inherit; text-decoration: none; }
 .xp-panel { margin-bottom: 12px; }
 .xp-panel .share__qr { margin-top: 0; }
 .xp-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.ph .field { margin-bottom: 16px; }
+.ph-seg .seg__btn { flex-direction: column; gap: 0; min-height: 46px; padding: 4px 8px; line-height: 1.15; white-space: normal; text-align: center; }
+.ph-seg .seg__btn small { font-size: .74rem; font-weight: 400; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ph-seg .seg__btn[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.ph-seg .seg__btn:disabled { opacity: .55; cursor: default; }
+.ph-summary { margin: 4px 0 12px; font-weight: 600; color: var(--text-2); }
+.ph-summary:empty { display: none; }
+.ph-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.ph-progress .bar { flex: 1; width: auto; height: 6px; }
+.ph-progress__text { flex: none; color: var(--text-2); font-size: .85rem; font-variant-numeric: tabular-nums; }
 
 .wl-game + .wl-game { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .wl-game__title { margin: 0 0 12px; font-size: 1.05rem; }

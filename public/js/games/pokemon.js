@@ -4,6 +4,7 @@ export const shortName = 'Pokémon';
 export const CARDMARKET = 'Pokemon';
 export const tagline = 'Trading Card Game';
 export const CARD_ASPECT = 63 / 88;
+export const CARD_MM = [63, 88];
 export const SCAN_SEARCH = 'Card name or number, e.g. Pikachu or 025/165';
 
 const COMPANION = /-(trainer-gallery|galarian-gallery|shiny-vault|radiant-collection|classic-collection)$/;
