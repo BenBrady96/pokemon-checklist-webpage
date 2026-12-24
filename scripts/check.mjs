@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
-import { COMING_SOON, CONFIG, GAMES, LIVE_GAMES, loadModel, loadRaw, dataDir } from './lib/collections.mjs';
+import { COMING_SOON, CONFIG, GAMES, LIVE_GAMES, loadCatalog, loadModel, loadRaw, dataDir } from './lib/collections.mjs';
 import { GUIDES } from '../config/guides/index.mjs';
 import { IMAGES_REPO, PUBLIC, ROOT, TEMPLATES, exists, readJson } from './lib/util.mjs';
 import { join, relative, sep } from 'node:path';
@@ -535,7 +535,7 @@ if (meg) {
   const { viewBackend, sharedBackend } = await import('../public/js/view/backend.js');
   const { TRAINERS, GROUPS } = await import('../config/views/pokemon.mjs');
   const { CHARACTERS } = await import('../config/views/yugioh.mjs');
-  const { gamePage, sitemap, viewBrowsePage, viewPage, viewShell } = await import('./lib/pages.mjs');
+  const { collectionPage, gamePage, sitemap, viewBrowsePage, viewPage, viewShell } = await import('./lib/pages.mjs');
   const { views, byId, setIndex, reservedClash } = await loadViews();
 
   check(!reservedClash.length, `no set uses a slug the character pages need (${VIEW_FOLDERS.join(', ')}): ${reservedClash.join(', ')}`);
@@ -694,6 +694,39 @@ if (meg) {
   check(!(await readFile(join(TEMPLATES, 'index.html'), 'utf8')).includes('id="pinned"') && (await readFile(join(TEMPLATES, 'game.html'), 'utf8')).includes('id="pinned"'), 'the root page has no Pinned row, and the game template does');
   const map = await sitemap();
   check(map.includes('pokemon/characters/mew/') && !map.includes(`${small.id}/`), 'the sitemap lists indexed character pages only');
+  check(!map.includes('<lastmod>undefined') && /mew\/<\/loc>\s*<lastmod>2026-01-02</.test(await sitemap({ dates: new Map([['pokemon/characters/mew/', '2026-01-02']]) })), 'the sitemap dates a page only when its date is known');
+  check(views.every((v) => !v.twin || v.kind !== 'artists') && (await viewPage(byId.get('yugioh/groups/exodia'))).includes('Exodia Archetype'), 'an archetype that shares its name with a character is labelled');
+  const { contentHash, datePages, liveDates } = await import('./lib/page-dates.mjs');
+  const dated = (price, text) => contentHash(`<title>A</title><body><!--daily--><p>Top ${price}</p><!--/daily--><p>${text} £${price}.00</p></body>`);
+  check(dated(1, 'x') === dated(2, 'x') && dated(1, 'x') !== dated(1, 'y'), 'a price change leaves a page’s date alone, and a text change does not');
+  const was = { a: ['1', '2026-01-02'], b: ['2', '2026-01-02'] };
+  const now = datePages(new Map([['a', '1'], ['b', '3'], ['c', '4']]), was, '2026-02-03');
+  check(now.a[1] === '2026-01-02' && now.b[1] === '2026-02-03' && now.c[1] === '2026-02-03', 'only new and changed pages get today’s date');
+  check(datePages(new Map([['a', '1']]), null, '2026-02-03').a[1] === null, 'pages get no date when the live site can’t be read');
+  const replies = (...list) => {
+    const queue = [...list];
+    return async () => {
+      const next = queue.shift();
+      if (!next) throw new Error('offline');
+      return { status: next.status, ok: next.status === 200, json: async () => next.body };
+    };
+  };
+  const datesFrom = (...list) => liveDates('https://example.test/', { get: replies(...list), waits: [1, 1] });
+  check((await datesFrom({ status: 503 }, null, { status: 200, body: was }))?.a[1] === '2026-01-02', 'page dates survive a failed read of the live site');
+  check(JSON.stringify(await datesFrom({ status: 404 })) === '{}' && await datesFrom({ status: 503 }, { status: 503 }, { status: 503 }) === null, 'a missing page dates file means a first run, and a site that stays down doesn’t');
+
+  const { fullCount, tileHtml } = await import('../public/js/shared/tiles.js');
+  const metaOf = (html) => /<p class="set-hero__meta">([^]*?)<\/p>/.exec(html)?.[1] || '';
+  const catalogue = (await loadCatalog()).collections.filter((c) => c.total > 0);
+  for (const c of catalogue) check(fullCount(c) === (c.linked ? await loadModel(c.id, { links: true }) : models.get(c.id))?.cards.length && fullCount(c) >= c.total, `${c.id}: its tile counts every card there is to collect`);
+  const tiered = catalogue.find((c) => c.id === 'pokemon/delta-reign');
+  const [standard, master, grand] = tiered.tiers.map((t) => t.count);
+  const tieredPage = await collectionPage(tiered.id);
+  check(tileHtml(tiered, null).includes(` · ${grand} cards<`) && metaOf(tieredPage).endsWith(` · ${grand} cards`), 'a set’s tile and heading count every card, variants included');
+  check(tieredPage.includes(`The Delta Reign Master Set has <b>${master} cards</b>. Counting every card and variant on this checklist, the Grand Master Set has ${grand}. The Standard Set has ${standard} cards.`), 'the master set answer uses the same tier names as the tier picker');
+  check(metaOf(page).includes(` · ${sample.total} cards · `) && (await viewBrowsePage('pokemon')).includes(`>Mew</span><span class="set-tile__meta">${sample.total} cards<`), 'a character’s tile and heading count every card, variants included');
+  const single = views.find((v) => v.standard === 1 && v.kind === 'characters');
+  check(!/<title>All 1 /.test(await viewPage(single)), 'a character with one card isn’t titled “All 1 cards”');
 }
 
 {

@@ -665,6 +665,7 @@ a.btn { text-decoration: none; }
 [data-view="list"] .card__qty::before { content: none; }
 
 .collection { padding-block: 14px 32px; outline: none; }
+.set-page .collection:empty { min-height: 100vh; }
 
 .sec { margin-bottom: var(--space-7); }
 .sec__head {

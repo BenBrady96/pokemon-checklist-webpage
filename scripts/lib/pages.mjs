@@ -4,7 +4,7 @@ import { COMING_SOON, CONFIG, GAMES, GAME_PAGES, LIVE_GAMES, dataDir, loadCatalo
 import { GUIDES } from '../../config/guides/index.mjs';
 import { ANALYTICS_TOKEN, DEFAULT_URL, PUBLIC, TEMPLATES, exists, readJson } from './util.mjs';
 import { formatAmount, formatMoney, priceDate, ratesOf, sourceCurrency, sourceOf, tierValues, valueUsd } from '../../public/js/core/pricing.js';
-import { releaseText, tileHtml, viewTileHtml } from '../../public/js/shared/tiles.js';
+import { fullCount, releaseText, tileHtml, viewTileHtml } from '../../public/js/shared/tiles.js';
 import { buildView, viewPrices } from '../../public/js/core/view.js';
 import { loadViews } from './views.mjs';
 import { SOCIALS, socialButtons, socialMenuItems } from '../../public/js/shared/socials.js';
@@ -56,6 +56,8 @@ const list = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -
 const capitalise = (s) => `${s[0].toUpperCase()}${s.slice(1)}`;
 const TOP_CARDS = 10;
 
+const daily = (html) => `<!--daily-->${html}<!--/daily-->`;
+
 const tally = (rows) => `<ul class="tally">${rows.map(([label, n]) => `<li>${escapeHtml(label)} <b>${n}</b></li>`).join('')}</ul>`;
 
 function rarityRows(model, cards) {
@@ -85,9 +87,9 @@ function topCardsHtml(model, prices) {
   const note = cardmarket
     ? `Cardmarket prices${prices.cmUpdated ? `, updated ${priceDate(prices.cmUpdated)}` : ''}, or TCGplayer’s where Cardmarket has none. Pounds are converted from euros or US dollars.`
     : `TCGplayer market prices${prices.updated ? `, updated ${priceDate(prices.updated)}` : ''}. Pounds are converted from US dollars.`;
-  return `<h3 class="about__sub">Most valuable ${escapeHtml(model.name)} cards</h3>`
+  return daily(`<h3 class="about__sub">Most valuable ${escapeHtml(model.name)} cards</h3>`
     + `<ol class="top-cards">${rows}</ol>`
-    + `<p class="about__note">${note}</p>`;
+    + `<p class="about__note">${note}</p>`);
 }
 
 function cardListHtml(model, sections) {
@@ -107,8 +109,12 @@ function faqHtml(model, sections) {
       + (sections.length > 1 ? tally(sections.map((s) => [s.name, count(s)])) : ''),
   ]];
   if (model.visibleTiers.length > 1) {
-    const tiers = model.visibleTiers.map((t) => `the ${t.name} has ${plural(t.cards.length, 'card')}`);
-    items.push([`How many cards are in the ${name} master set?`, `<p>${capitalise(list(tiers))}. Pick the one you’re collecting at the top of the checklist and your progress counts towards it.</p>`]);
+    const tierText = (t) => `the ${t.name} has ${plural(t.cards.length, 'card')}`;
+    const [standard, master, grand] = model.visibleTiers;
+    const answer = grand
+      ? `The ${name} ${master.name} has <b>${plural(master.cards.length, 'card')}</b>. Counting every card and variant on this checklist, the ${grand.name} has ${grand.cards.length}. ${capitalise(tierText(standard))}.`
+      : `${capitalise(list(model.visibleTiers.map(tierText)))}.`;
+    items.push([`How many cards are in the ${name} master set?`, `<p>${answer} Pick the one you’re collecting at the top of the checklist and your progress counts towards it.</p>`]);
   }
   const secret = sections.find((s) => s.id === 'secret');
   if (secret) {
@@ -257,7 +263,7 @@ function guideSectionsHtml(entry, sealed, { today, sub = false, parts }) {
 }
 
 const linkMeta = (c, today) => {
-  if (!c.soon) return `${releaseText(c.released)} · ${c.total} cards`;
+  if (!c.soon) return `${releaseText(c.released)} · ${plural(fullCount(c), 'card')}`;
   return `${today >= c.released ? 'Out now' : `Out ${c.when || SHORT_DATE.format(utcDate(c.released))}`} · checklist coming soon`;
 };
 const setLinkHtml = (c, today) => `<li><a href="${c.id}/">${escapeHtml(c.name)}</a> <small>${linkMeta(c, today)}</small></li>`;
@@ -401,6 +407,15 @@ export async function guidePage(guide, { siteUrl = DEFAULT_URL } = {}) {
   return prefixUrls(html, '../'.repeat(guide.id.split('/').length));
 }
 
+function collectionTitle(raw, model, game) {
+  const standard = `${game.name} ${raw.name} Checklist · All ${model.cardCount} Cards`;
+  const custom = raw.seo?.title;
+  if (custom && custom !== standard) return custom;
+  if (raw.game !== 'pokemon') return standard;
+  const name = /^Pok[eé]mon\b/.test(raw.name) ? raw.name : `${game.shortName} ${raw.name}`;
+  return `${name} Checklist: ${model.visibleTiers.length > 1 ? 'Card List & Master Set' : 'Full Card List'}`;
+}
+
 export async function collectionPage(id, { siteUrl = DEFAULT_URL, today = isoToday() } = {}) {
   const [template, body, raw, prices, catalog] = await Promise.all([readFile(join(TEMPLATES, 'collection.html'), 'utf8'), collectionBody(), loadRaw(id), readJson(join(dataDir(id), 'prices.json')), loadCatalog()]);
   const entry = CONFIG.find((e) => e.id === id);
@@ -411,7 +426,7 @@ export async function collectionPage(id, { siteUrl = DEFAULT_URL, today = isoTod
   const ogImage = `${siteUrl}${await ogImageFor(id)}`;
   const seo = raw.seo || {};
   const complete = model.cardCount;
-  const title = seo.title || `${game.name} ${raw.name} Checklist · All ${complete} Cards`;
+  const title = collectionTitle(raw, model, game);
   const description = seo.description || `Free checklist for the ${game.name} ${raw.name} set.`;
   const ogTitle = seo.ogTitle || `${game.name} ${raw.name} Checklist`;
   const features = [
@@ -448,7 +463,7 @@ export async function collectionPage(id, { siteUrl = DEFAULT_URL, today = isoTod
   };
   const html = fill(template.replace('{{{collectionBody}}}', () => body), {
     id,
-    title: `${title} | Binder Tracker`,
+    title: raw.game === 'pokemon' ? withBrand(title) : `${title} | Binder Tracker`,
     description,
     url,
     ogTitle,
@@ -473,7 +488,7 @@ export async function collectionPage(id, { siteUrl = DEFAULT_URL, today = isoTod
     helpGuides: helpGuides([raw.game]),
     gameSymbols: await readFile(join(TEMPLATES, 'symbols', `${raw.game}.svg`), 'utf8').catch(() => ''),
     setArt: (await exists(join(PUBLIC, `img/sets/${id}/logo.webp`))) ? `<img class="set-hero__logo" src="img/sets/${id}/logo.webp" alt="" decoding="async">` : '',
-    setMeta: [`<a href="${raw.game}/">${escapeHtml(game.name)}</a>`, model.released ? releaseText(model.released) : '', `${complete} cards`].filter(Boolean).join(' · '),
+    setMeta: [`<a href="${raw.game}/">${escapeHtml(game.name)}</a>`, model.released ? releaseText(model.released) : '', plural(model.cards.length, 'card')].filter(Boolean).join(' · '),
   });
   return prefixUrls(html, '../'.repeat(id.split('/').length));
 }
@@ -482,20 +497,52 @@ const collectionBody = () => readFile(join(TEMPLATES, 'partials', 'collection-bo
 
 const SET_VIEW_LINKS = 8;
 
+const GROUP_NOUNS = {
+  pokemon: { one: 'group', many: 'Groups and teams' },
+  yugioh: { one: 'archetype', many: 'Archetypes' },
+  lorcana: { one: 'franchise', many: 'Franchises' },
+};
+const VIEW_NOUNS = {
+  characters: (game) => (game === 'pokemon' ? 'Pokémon' : 'characters'),
+  groups: (game) => GROUP_NOUNS[game].many.toLowerCase(),
+  artists: () => 'artists',
+};
+const viewLink = (view) => `<a href="${view.id}/">${escapeHtml(view.name)}</a>`;
+
 async function setViewLinksHtml(id, name) {
   const { setIndex } = await loadViews();
   const index = setIndex.get(id);
   if (!index) return '';
   const counts = new Map();
   for (const slots of Object.values(index.cards)) for (const slot of slots) counts.set(slot, (counts.get(slot) || 0) + 1);
-  const top = [...counts]
+  const topOf = (kind) => [...counts]
     .map(([slot, n]) => ({ view: index.views[slot], n }))
-    .filter(({ view }) => view.kind === 'characters' && view.indexed)
+    .filter(({ view }) => view.kind === kind && view.indexed)
     .sort((a, b) => b.n - a.n || b.view.total - a.view.total)
-    .slice(0, SET_VIEW_LINKS);
-  if (!top.length) return '';
-  const links = top.map(({ view }) => `<a href="${view.id}/">${escapeHtml(view.name)}</a>`);
-  return `<h3 class="about__sub">Characters in ${escapeHtml(name)}</h3><p>Collect every card of a character, across all sets: ${list(links)}.</p>`;
+    .slice(0, SET_VIEW_LINKS)
+    .map(({ view }) => viewLink(view));
+  const game = id.split('/')[0];
+  const characters = topOf('characters');
+  const groups = topOf('groups');
+  const artists = topOf('artists');
+  return [
+    characters.length ? `<h3 class="about__sub">Characters in ${escapeHtml(name)}</h3><p>Collect every card of a character, across all sets: ${list(characters)}.</p>` : '',
+    groups.length ? `<h3 class="about__sub">${GROUP_NOUNS[game].many} in ${escapeHtml(name)}</h3><p>${list(groups)}.</p>` : '',
+    artists.length ? `<h3 class="about__sub">Artists in ${escapeHtml(name)}</h3><p>${list(artists)}.</p>` : '',
+  ].filter(Boolean).join('\n  ');
+}
+
+async function relatedViewsHtml(entry) {
+  const { related } = await loadViews();
+  const { characters, groups, artists, nearby } = related(entry);
+  const rows = [
+    ['Characters on the same cards', characters],
+    [GROUP_NOUNS[entry.game].many, groups],
+    ['Artists', artists],
+    [`More ${entry.role === 'trainer' ? 'trainers' : VIEW_NOUNS[entry.kind](entry.game)}`, nearby],
+  ].filter(([, items]) => items.length);
+  if (!rows.length) return '';
+  return `<h3 class="about__sub">Related checklists</h3>${rows.map(([label, items]) => `<p>${label}: ${list(items.map(viewLink))}.</p>`).join('')}`;
 }
 
 const VIEW_TITLES = {
@@ -504,14 +551,19 @@ const VIEW_TITLES = {
   artists: (name, short) => `${short} cards by ${name}`,
 };
 const TITLE_LIMIT = 60;
+const BRAND = ' | Binder Tracker';
 const titleCase = (s) => s.replace(/ cards\b/, ' Cards').replace(/ by /, ' by ');
 
+const withBrand = (title) => (`${title}${BRAND}`.length <= TITLE_LIMIT ? `${title}${BRAND}` : title);
+const viewLabel = (entry) => (entry.twin && entry.kind === 'groups' ? `${entry.name} ${capitalise(GROUP_NOUNS[entry.game].one)}` : entry.name);
+
 function viewTitle(entry, game) {
-  const what = titleCase(VIEW_TITLES[entry.kind](entry.name, game.shortName));
-  const full = `${entry.kind === 'artists' ? '' : 'All '}${what}: Checklist of ${entry.standard}`;
-  if (full.length <= TITLE_LIMIT) return full;
-  const short = `${what} Checklist`;
-  return short.length <= TITLE_LIMIT ? short : `${entry.name} Checklist`;
+  const what = titleCase(VIEW_TITLES[entry.kind](viewLabel(entry), game.shortName));
+  const master = entry.total - entry.standard - entry.featuring > 0;
+  const options = entry.kind === 'artists'
+    ? [`${what}: Checklist of ${entry.standard}`]
+    : entry.standard === 1 ? [] : [`All ${entry.standard} ${what}: ${master ? 'Full List & Master Set' : 'Full List & Checklist'}`, `All ${entry.standard} ${what}: Full List`];
+  return [...options, `${what} Checklist`].find((title) => title.length <= TITLE_LIMIT) || `${viewLabel(entry)} Checklist`;
 }
 
 const yearOf = (date) => String(date || '').slice(0, 4);
@@ -535,7 +587,7 @@ function viewFaqHtml(entry, model, sets, prices, game) {
   if (top) {
     items.push([
       `What is the most valuable ${name} card?`,
-      `<p>Going by market prices, it’s ${escapeHtml(top.card.name)} from ${escapeHtml(top.card.setName)}, at about ${formatMoney(top.usd, { currency: 'gbp', rates })}. Prices are updated every day.</p>`,
+      daily(`<p>Going by market prices, it’s ${escapeHtml(top.card.name)} from ${escapeHtml(top.card.setName)}, at about ${formatMoney(top.usd, { currency: 'gbp', rates })}. Prices are updated every day.</p>`),
     ]);
   }
   if (entry.featuring) {
@@ -601,7 +653,8 @@ export async function viewPage(entry, { siteUrl = DEFAULT_URL } = {}) {
   const years = [yearOf(sets[0]?.released), yearOf(sets.at(-1)?.released)].filter(Boolean);
   const span = years.length === 2 && years[0] !== years[1] ? `, from ${years[0]} to ${years[1]}` : '';
   const title = viewTitle(entry, game);
-  const what = VIEW_TITLES[entry.kind](entry.name, game.shortName);
+  const label = viewLabel(entry);
+  const what = VIEW_TITLES[entry.kind](label, game.shortName);
   const ownSets = ownSetCount(entry);
   const description = `Free checklist of ${what}: ${plural(entry.standard, 'card')} across ${plural(ownSets, 'set')}. Cards you mark here save to each set too. No ads, no sign-up.`;
   const [, variantMany] = game.VARIANT_NOUN || ['variant', 'variants'];
@@ -621,6 +674,7 @@ export async function viewPage(entry, { siteUrl = DEFAULT_URL } = {}) {
     cardListHtml(model, sections),
     `<h3 class="about__sub">Sets with ${escapeHtml(entry.name)} cards</h3><p>${list(setLinks)}.</p>`,
     viewFaqHtml(entry, model, sets, prices, game),
+    await relatedViewsHtml(entry),
   ];
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -643,7 +697,7 @@ export async function viewPage(entry, { siteUrl = DEFAULT_URL } = {}) {
   const html = fill(template, {
     id: entry.id,
     game: entry.game,
-    title: `${title} | Binder Tracker`,
+    title: withBrand(title),
     description,
     robots: entry.indexed ? 'index, follow, max-image-preview:large' : 'noindex',
     url,
@@ -652,10 +706,10 @@ export async function viewPage(entry, { siteUrl = DEFAULT_URL } = {}) {
     imageAlt: `${what} checklist`,
     jsonLd: jsonScript(jsonLd),
     name: entry.name,
-    suffix: 'cards',
+    suffix: label === entry.name ? 'cards' : `${GROUP_NOUNS[entry.game].one} cards`,
     setArt: entry.thumb ? `<img class="set-hero__logo" src="${escapeHtml(entry.thumb)}" alt="" decoding="async">` : '',
-    setMeta: [`<a href="${browse}">Browse by character</a>`, plural(entry.standard, 'card'), plural(ownSets, 'set')].join(' · '),
-    aboutTitle: `About ${entry.name} cards`,
+    setMeta: [`<a href="${browse}">Browse by character</a>`, plural(entry.total, 'card'), plural(ownSets, 'set')].join(' · '),
+    aboutTitle: `About ${entry.name} ${label === entry.name ? '' : `${GROUP_NOUNS[entry.game].one} `}cards`,
     aboutHtml: about.map((p) => `<p>${p}</p>`).join('\n  '),
     viewGuide: guide.filter(Boolean).join('\n  '),
   });
@@ -679,7 +733,7 @@ export async function viewBrowsePage(gameId, { siteUrl = DEFAULT_URL } = {}) {
   const groups = BROWSE_GROUPS[gameId].map(([heading, test]) => [heading, mine.filter(test).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, 'en'))]).filter(([, list2]) => list2.length);
   const body = groups.map(([heading, list2], i) => `<details class="home-series" data-series${i < BROWSE_OPEN ? ' open data-open' : ''}>`
     + `<summary class="home-series__head"><h3 class="home-series__title">${escapeHtml(heading)}</h3><span class="home-series__count">${list2.length}</span></summary>`
-    + `<div class="set-grid set-grid--small">${list2.map((v) => viewTileHtml({ href: `${v.id}/`, name: v.name, thumb: v.thumb, meta: plural(v.standard, 'card'), search: `${v.name} ${v.slug.replace(/-/g, ' ')}` })).join('')}</div>`
+    + `<div class="set-grid set-grid--small">${list2.map((v) => viewTileHtml({ href: `${v.id}/`, name: v.name, thumb: v.thumb, meta: plural(v.total, 'card'), search: `${v.name} ${v.slug.replace(/-/g, ' ')}` })).join('')}</div>`
     + '</details>').join('\n');
   const description = `Collect every ${game.shortName} card of one character, across all sets. ${mine.length} free checklists that stay in step with your sets. No ads, no sign-up.`;
   const jsonLd = {
@@ -980,32 +1034,25 @@ async function docUpdated(file) {
   return new Date(Date.UTC(Number(m[3]), month, Number(m[1]))).toISOString().slice(0, 10);
 }
 
-export async function sitemap({ siteUrl = DEFAULT_URL, today = new Date().toISOString().slice(0, 10) } = {}) {
+export async function sitemap({ siteUrl = DEFAULT_URL, dates = new Map() } = {}) {
   const catalog = await loadCatalog();
   const { views } = await loadViews();
-  const soon = await Promise.all(COMING_SOON.map(async (entry) => {
-    const sealed = await sealedPrices(entry.id);
-    return [`${entry.id}/`, 'weekly', '0.9', [entry.guide.updated, sealed?.updated].filter(Boolean).sort().at(-1)];
-  }));
   const urls = [
-    ['', 'weekly', '1.0', today],
-    ...liveGames(catalog).map((g) => [`${g.id}/`, 'weekly', '0.9', today]),
-    ...soon,
-    ...GUIDES.map((g) => [`${g.id}/`, 'monthly', '0.8', g.updated]),
-    ['trade/', 'monthly', '0.7', today],
-    ...LIVE_GAMES.map((g) => [`${g}/characters/`, 'weekly', '0.8', today]),
-    ...views.filter((v) => v.indexed).map((v) => [`${v.id}/`, 'weekly', '0.7', today]),
-    ...catalog.collections.filter((c) => c.total > 0).map((c) => [`${c.id}/`, 'weekly', '0.9', today]),
-    ['privacy.html', 'yearly', '0.3', await docUpdated('privacy.html')],
-    ['terms.html', 'yearly', '0.3', await docUpdated('terms.html')],
-  ];
+    [''],
+    ...liveGames(catalog).map((g) => [`${g.id}/`]),
+    ...COMING_SOON.map((e) => [`${e.id}/`]),
+    ...GUIDES.map((g) => [`${g.id}/`, g.updated]),
+    ['trade/'],
+    ...LIVE_GAMES.map((g) => [`${g}/characters/`]),
+    ...views.filter((v) => v.indexed).map((v) => [`${v.id}/`]),
+    ...catalog.collections.filter((c) => c.total > 0).map((c) => [`${c.id}/`]),
+    ['privacy.html', await docUpdated('privacy.html')],
+    ['terms.html', await docUpdated('terms.html')],
+  ].map(([path, date]) => [path, date || dates.get(path)]);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([path, freq, priority, lastmod]) => `  <url>
-    <loc>${siteUrl}${path}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${freq}</changefreq>
-    <priority>${priority}</priority>
+${urls.map(([path, lastmod]) => `  <url>
+    <loc>${siteUrl}${path}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
   </url>`).join('\n')}
 </urlset>
 `;

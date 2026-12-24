@@ -4,6 +4,7 @@ import { COMING_SOON, CONFIG, LIVE_GAMES } from './lib/collections.mjs';
 import { GUIDES } from '../config/guides/index.mjs';
 import { collectionPage, comingSoonPage, gamePage, guidePage, listPage, portfolioPage, rootPage, sharedPage, sitemap, tradePage, viewBrowsePage, viewPage, viewShell, withAnalytics } from './lib/pages.mjs';
 import { loadViews, viewDataPath } from './lib/views.mjs';
+import { DATES_FILE, contentHash, datePages, liveDates } from './lib/page-dates.mjs';
 import { DEFAULT_URL, INDEXNOW_KEY, PUBLIC, ROOT } from './lib/util.mjs';
 
 const OUT = join(ROOT, 'dist');
@@ -30,7 +31,10 @@ async function listFiles(dir) {
   return files;
 }
 
+const hashes = new Map();
+
 async function emit(path, text) {
+  if (path.endsWith('index.html')) hashes.set(path.slice(0, -'index.html'.length), contentHash(text));
   await mkdir(dirname(join(OUT, path)), { recursive: true });
   await writeFile(join(OUT, path), finish(path, text));
 }
@@ -63,7 +67,11 @@ for (const view of views) {
   await emit(`${view.id}/index.html`, await viewPage(view, { siteUrl: SITE_URL }));
 }
 for (const [setId, index] of setIndex) await emit(`data/${setId}/views.json`, JSON.stringify(index));
-await emit('sitemap.xml', await sitemap({ siteUrl: SITE_URL, today: TODAY }));
+const previousDates = process.env.SITE_URL ? await liveDates(SITE_URL) : null;
+if (!previousDates) console.warn('Page dates: the live site wasn’t read, so changed pages have no date in the sitemap');
+const pageDates = datePages(hashes, previousDates, TODAY);
+await emit(DATES_FILE, JSON.stringify(pageDates));
+await emit('sitemap.xml', await sitemap({ siteUrl: SITE_URL, dates: new Map(Object.entries(pageDates).map(([path, [, date]]) => [path, date])) }));
 await emit(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 
 const swPath = join(OUT, 'sw.js');

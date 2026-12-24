@@ -21,7 +21,10 @@ export function viewTileHtml({ href, name, thumb, meta, search, progress = null 
     + '</span></a>';
 }
 
+export const fullCount = (c) => c.tiers?.at(-1)?.count ?? c.total;
+
 export function tileHtml(c, value, { base = '' } = {}) {
+  const cards = fullCount(c);
   const total = value?.tiers[c.defaultTier];
   const art = c.logo
     ? `<img class="set-tile__logo" src="${base}${c.logo}" alt="" loading="lazy" decoding="async">`
@@ -30,7 +33,7 @@ export function tileHtml(c, value, { base = '' } = {}) {
     + `<span class="set-tile__art">${art}</span>`
     + '<span class="set-tile__body">'
     + `<span class="set-tile__name">${escape(c.name)}</span>`
-    + `<span class="set-tile__meta">${releaseText(c.released)} · ${c.total} cards</span>`
+    + `<span class="set-tile__meta">${releaseText(c.released)} · ${cards} card${cards === 1 ? '' : 's'}</span>`
     + '<span class="set-tile__progress"><span class="bar" aria-hidden="true"><i></i></span><span class="set-tile__count"></span><span class="set-tile__none">No cards collected</span></span>'
     + `<span class="set-tile__value value-pill"${total == null ? ' hidden>' : `>${formatMoney(total, { currency: 'gbp', rates: value.rates, short: true, approx: true })}`}</span>`
     + '</span></a>';

@@ -234,6 +234,34 @@ function viewData(view) {
   };
 }
 
+const RELATED = { characters: 6, groups: 4, artists: 6 };
+const NEARBY = 3;
+
+function relatedViews(views, setCards, species) {
+  const shared = new Map(views.map((v) => [v, new Map()]));
+  for (const perCard of setCards.values()) {
+    for (const entries of perCard.values()) {
+      for (const a of entries) for (const b of entries) if (a !== b && b.indexed) shared.get(a).set(b, (shared.get(a).get(b) || 0) + 1);
+    }
+  }
+  const dex = new Map(Object.entries(species).map(([n, name]) => [name, Number(n)]));
+  const lineKey = (v) => `${v.game}|${v.kind}|${v.role || ''}`;
+  const lines = new Map();
+  for (const v of views) if (v.indexed) lines.set(lineKey(v), [...(lines.get(lineKey(v)) || []), v]);
+  for (const line of lines.values()) line.sort((a, b) => (dex.get(a.name) || 0) - (dex.get(b.name) || 0) || a.name.localeCompare(b.name, 'en'));
+
+  return (entry) => {
+    const ranked = [...shared.get(entry)].sort(([a, x], [b, y]) => y - x || b.total - a.total || a.id.localeCompare(b.id));
+    const top = (kind) => ranked.filter(([v]) => v.kind === kind).slice(0, RELATED[kind]).map(([v]) => v);
+    const picked = { characters: top('characters'), groups: top('groups'), artists: top('artists') };
+    const line = lines.get(lineKey(entry)) || [];
+    const at = line.indexOf(entry);
+    const near = at < 0 ? line.slice(0, NEARBY * 2) : Array.from({ length: NEARBY * 2 + 1 }, (_, i) => line[(at + i - NEARBY + line.length * NEARBY) % line.length]);
+    const seen = new Set([entry, ...Object.values(picked).flat()]);
+    return { ...picked, nearby: [...new Set(near)].filter((v) => !seen.has(v)) };
+  };
+}
+
 let loaded = null;
 
 async function build() {
@@ -260,6 +288,7 @@ async function build() {
     }
   }
   const byId = new Map(views.map((v) => [v.id, v]));
+  for (const v of views) v.twin = views.some((o) => o !== v && o.game === v.game && o.slug === v.slug && o.kind !== 'artists' && v.kind !== 'artists');
   const setIndex = new Map();
   for (const [setId, perCard] of setCards) {
     const used = new Map();
@@ -273,7 +302,7 @@ async function build() {
     const list = [...used.keys()].map((id) => byId.get(id));
     setIndex.set(setId, { views: list.map((v) => ({ id: v.id, name: v.name, kind: v.kind, total: v.total, indexed: v.indexed })), cards: row });
   }
-  return { views, byId, setIndex, reservedClash };
+  return { views, byId, setIndex, reservedClash, related: relatedViews(views, setCards, await tagFile('species-pokemon.json')) };
 }
 
 export function loadViews() {
