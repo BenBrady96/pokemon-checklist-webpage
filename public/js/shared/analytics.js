@@ -1,6 +1,13 @@
 {
   const token = document.currentScript?.dataset.token;
-  if (token && !location.hash.includes('=')) {
+  const allowed = () => {
+    try {
+      return localStorage.getItem('bt:v1:nostats') !== 'true';
+    } catch {
+      return false;
+    }
+  };
+  if (token && !location.hash.includes('=') && !navigator.globalPrivacyControl && allowed()) {
     const beacon = document.createElement('script');
     beacon.type = 'module';
     beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';

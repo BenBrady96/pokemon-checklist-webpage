@@ -93,6 +93,7 @@ const SHELL = [
   'js/scan/scan.js',
   'js/pages/home.js',
   'js/pages/portfolio.js',
+  'js/pages/privacy.js',
   'js/pages/shared-collection.js',
   'js/games/index.js',
   'js/games/pokemon.js',

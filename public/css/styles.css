@@ -363,6 +363,7 @@ a.btn { text-decoration: none; }
 }
 .switch[aria-checked="true"] { background: var(--theme); }
 .switch[aria-checked="true"]::after { transform: translateX(20px); }
+.switch:disabled { opacity: .45; cursor: default; }
 
 .switch-row {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -991,7 +992,6 @@ a.btn { text-decoration: none; }
 @media (hover: hover) and (pointer: fine) {
   .binder .card:not(.is-owned) .card__hit:hover .card__art { opacity: .5; }
 }
-.binder-shop { margin: var(--space-6) auto 0; text-align: center; font-size: .9rem; color: var(--text-2); }
 @media (max-width: 899.98px) {
   .page--blank { display: none; }
   .page:not(.page--blank) ~ .page { position: relative; padding-top: 38px; }
@@ -1214,6 +1214,9 @@ a.btn { text-decoration: none; }
 .doc__body b { color: var(--text); }
 .doc__updated { font-size: .88rem; color: var(--text-3); }
 .doc__lead { padding: 16px 18px; border-radius: 14px; background: var(--theme-wash); color: var(--text); font-weight: 500; }
+.doc__choice { margin: 0 0 14px; padding: 4px 18px 14px; border-radius: 14px; background: var(--theme-wash); }
+.doc__choice .switch-row { border: 0; color: var(--text); }
+.doc__choice p { margin: 0; font-size: .92rem; }
 .doc__back { margin-top: 32px; }
 .doc__back .btn { text-decoration: none; }
 

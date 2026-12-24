@@ -239,8 +239,6 @@
 
 <main id="collection" class="collection wrap" tabindex="-1" aria-label="Cards"></main>
 
-<!-- <p class="binder-shop wrap" data-show-for="binder">Want a binder to match? <a href="https://brtradingpost.co.uk/shop/custom-binders/" rel="noopener">See the hand painted binders</a> at BR Trading Post.</p> -->
-
 <div class="empty-state wrap" id="empty-state" hidden>
   <svg class="empty-state__icon" aria-hidden="true"><use href="#i-search"/></svg>
   <p class="empty-state__title">No cards match</p>
@@ -264,7 +262,6 @@
     <a href="https://github.com/BenBrady96/pokemon-checklist-webpage" rel="noopener">Source on GitHub</a>
   </nav>
 {{{footerSocials}}}
-  <!-- <p>Like Binder Tracker? It’s free, with no ads. Support it by shopping at <a href="https://brtradingpost.co.uk/shop/" rel="noopener">BR Trading Post</a>.</p> -->
   <p><strong>Binder Tracker is an unofficial fan-made checklist.</strong> {{disclaimer}}</p>
   <p>Your collection is stored only in this browser. Back it up or move it to another device with <button type="button" class="link-btn" data-open="export">Export or share</button>.</p>
 </footer>
@@ -418,7 +415,6 @@
 {{{menuGuides}}}        <button type="button" class="menu__item" data-open="quickadd"><svg><use href="#i-bolt"/></svg><span><b>Quick add</b><small>Type card numbers, e.g. 1-22, 55x2</small></span></button>
         <button type="button" class="menu__item" data-open="stats"><svg><use href="#i-chart"/></svg><span><b>Statistics</b><small>Progress by section and rarity</small></span></button>
         <button type="button" class="menu__item" data-open="placeholders"><svg><use href="#i-print"/></svg><span><b>Binder placeholders</b><small>Print cut-out cards to fill empty pockets</small></span></button>
-        <!-- <a class="menu__item" href="https://brtradingpost.co.uk/shop/" rel="noopener"><svg><use href="#i-bag"/></svg><span><b>Visit our shop</b><small>BR Trading Post: cards and custom painted binders</small></span></a> -->
       </div>
       <div class="menu__group">
         <h3 class="menu__label">Trade</h3>
@@ -464,7 +460,7 @@
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
     </header>
     <div class="sheet__body ph">
-      <p class="hint">Print these on A4 paper, cut them out along the dashed lines and put each one in its pocket until you get the card. Every card is printed at its real size.</p>
+      <p class="hint">Print these on A4 paper, cut them out along the dashed lines and put each one in its pocket until you get the card. Each one is the size of the real card, and the pictures are faded and marked as placeholders.</p>
       <section class="field" data-ph="tier-field">
         <h3 class="field__label">Tier</h3>
         <div class="seg seg--full ph-seg" role="group" aria-label="Tier" data-ph="tiers"></div>
@@ -479,7 +475,7 @@
       <section class="field" data-ph="style-field">
         <h3 class="field__label">Style</h3>
         <div class="seg seg--full ph-seg" role="group" aria-label="Style">
-          <button type="button" class="seg__btn" data-ph-style="picture"><b>Card picture</b><small>A full-size paper copy</small></button>
+          <button type="button" class="seg__btn" data-ph-style="picture"><b>Card picture</b><small>Faded and marked as a placeholder</small></button>
           <button type="button" class="seg__btn" data-ph-style="outline"><b>Outline only</b><small>Uses much less ink</small></button>
         </div>
       </section>
@@ -529,7 +525,7 @@
       <p class="hint">A page for anyone, even if they don’t use Binder Tracker. It shows the cards you can trade and the ones you need from this set, with market prices.</p>
       <label class="field ls-name">
         <span class="field__label">Your name (optional)</span>
-        <input class="input" data-ls="name" maxlength="24" autocomplete="nickname" placeholder="So they know whose list it is">
+        <input class="input" data-ls="name" maxlength="24" autocomplete="nickname" placeholder="A nickname, so they know it’s you">
       </label>
       <div class="ls-switches">
         <div class="switch-row">
@@ -606,7 +602,7 @@
       </section>
       <label class="field">
         <span class="field__label">Your name (optional)</span>
-        <input class="input" data-xp="name" maxlength="24" autocomplete="nickname" placeholder="So they know whose cards these are">
+        <input class="input" data-xp="name" maxlength="24" autocomplete="nickname" placeholder="A nickname, so they know it’s you">
       </label>
       <section class="field">
         <h3 class="field__label">How to send it</h3>

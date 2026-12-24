@@ -15,7 +15,7 @@ const WARN_BYTES = 800 * 1024 ** 2;
 const MAX_BYTES = 950 * 1024 ** 2;
 
 const URL_FILES = ['privacy.html', 'terms.html', '404.html', 'robots.txt'];
-const NO_ANALYTICS = new Set(['list/index.html', 'shared/index.html']);
+const NO_ANALYTICS = new Set(['list/index.html', 'shared/index.html', 'privacy.html']);
 
 const finish = (path, text) => (path.endsWith('.html') && !NO_ANALYTICS.has(path) ? withAnalytics(text, SITE_URL) : text);
 

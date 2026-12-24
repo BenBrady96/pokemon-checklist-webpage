@@ -5,22 +5,25 @@ import { CATEGORY, lastUpdated, loadPrices, loadProducts, productNumber } from '
 import { loadPriceGuide, priceFrom } from './lib/cardmarket.mjs';
 import { args, download, mapLimit, readJson, writeJson } from './lib/util.mjs';
 
-const FX_SOURCES = [
-  'https://api.frankfurter.dev/v1/latest?base=USD&symbols=GBP,EUR',
-  'https://open.er-api.com/v6/latest/USD',
-];
+const FX_SOURCE = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=GBP,EUR';
 const MIN_SHARE = 0.7;
 
+async function savedRates() {
+  const files = await mapLimit(selectEntries(), 16, (entry) => readJson(join(dataDir(entry.id), 'prices.json')));
+  const [newest] = files.filter((f) => f?.gbpPerUsd > 0 && f.eurPerUsd > 0).sort((a, b) => b.updated.localeCompare(a.updated));
+  if (!newest) throw new Error('No USD to GBP and EUR exchange rates available');
+  console.warn(`Using the exchange rates saved with the prices from ${newest.updated}`);
+  return { gbp: newest.gbpPerUsd, eur: newest.eurPerUsd };
+}
+
 async function exchangeRates() {
-  for (const url of FX_SOURCES) {
-    try {
-      const { rates } = await download(url, { type: 'json' });
-      if (rates?.GBP > 0 && rates?.EUR > 0) return { gbp: rates.GBP, eur: rates.EUR };
-    } catch (err) {
-      console.warn(`  ${err.message}`);
-    }
+  try {
+    const { rates } = await download(FX_SOURCE, { type: 'json' });
+    if (rates?.GBP > 0 && rates?.EUR > 0) return { gbp: rates.GBP, eur: rates.EUR };
+  } catch (err) {
+    console.warn(`  ${err.message}`);
   }
-  throw new Error('No USD to GBP and EUR exchange rates available');
+  return savedRates();
 }
 
 const fx = (rate) => Number(rate.toFixed(5));

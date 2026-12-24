@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <title>Privacy &amp; Cookie Policy · Binder Tracker</title>
-  <meta name="description" content="How Binder Tracker handles your data: no cookies, no tracking and no accounts. Your collections are stored only on your own device.">
+  <meta name="description" content="How Binder Tracker handles your data: no cookies, no tracking and no accounts. Your collections stay on your own device, and you can turn off visit counting.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bindertracker.co.uk/privacy.html">
   <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)">
@@ -17,6 +17,7 @@
   <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/shared/theme-init.js"></script>
+  <script type="module" src="js/pages/privacy.js"></script>
 </head>
 <body class="doc-page">
 <header class="appbar">
@@ -44,32 +45,46 @@
 <main class="doc wrap">
   <article class="doc__body">
     <h1>Privacy &amp; cookie policy</h1>
-    <p class="doc__updated">Last updated: 19 December 2026</p>
+    <p class="doc__updated">Last updated: 24 December 2026</p>
 
-    <p class="doc__lead">The short version: this site doesn’t use cookies, doesn’t track you and doesn’t ask for any personal information. Visits are counted without cookies and without identifying you. Your checklist is saved on your own device, and nobody else can see it unless you share a link.</p>
+    <p class="doc__lead">The short version: this site has no cookies, no adverts and no accounts, and it doesn’t track you. Visits are counted without cookies and without identifying you, and you can <a href="#visitor-statistics">turn that off</a>. Your checklist is saved on your own device, and nobody else can see it unless you share a link.</p>
 
     <h2>Who we are</h2>
-    <p>Binder Tracker (“the checklist”, “we”, “us”) is a free, unofficial, fan-made website for keeping track of cards from trading card game (TCG) sets. It is run by an individual hobbyist, and you can get in touch through <a href="https://github.com/BenBrady96" rel="noopener">GitHub</a>.</p>
+    <p>Binder Tracker (“the checklist”, “we”, “us”) is a free, unofficial, fan-made website for keeping track of cards from trading card game (TCG) sets. It is run from the UK by Ben Brady, an individual hobbyist, who is responsible for the personal information described on this page (in legal terms, the “controller”). You can get in touch at <a href="mailto:hello@bindertracker.co.uk">hello@bindertracker.co.uk</a>.</p>
 
     <h2>Information we collect</h2>
-    <p>Nothing that identifies you. There are no accounts and no sign-up, and we never ask for your name, email address or anything else about you. The checklist has no server or database of its own, so your collection and settings are never sent to us. The only thing we see is the visitor statistics described below, which can’t be linked to you.</p>
+    <p>Very little. There are no accounts and no sign-up, and the checklist has no server or database of its own, so your collection and settings are never sent to us. What we do receive is:</p>
+    <ul>
+      <li><b>Visitor statistics</b>, which don’t identify you and which you can turn off. See <a href="#visitor-statistics">Visitor statistics</a>.</li>
+      <li><b>Security information</b> from the companies that deliver the site. See <a href="#hosting">Hosting</a>.</li>
+      <li><b>Your email</b>, if you choose to write to us. See <a href="#email">If you email us</a>.</li>
+    </ul>
 
-    <h2>Visitor statistics</h2>
-    <p>We use Cloudflare Web Analytics to count visits. It doesn’t use cookies or store anything on your device, and it doesn’t identify you. It tells us things like which pages are popular, which websites sent visitors here, how quickly pages load, and the general type of device and country. We use these figures to improve the checklist, on the basis of our legitimate interests.</p>
-    <p>To count a visit, your browser loads a small script from Cloudflare at <code>static.cloudflareinsights.com</code> and sends these figures to <code>cloudflareinsights.com</code>. Like any web host, Cloudflare receives your IP address and browser details when it does. Nothing about your collection is sent.</p>
-    <p>Visits are never counted on the Shared collection and Trade list pages, or when you open a link that carries a collection, a trade code or a proposed trade, because those links hold your cards after the <code>#</code>. You can read how Cloudflare handles this information in the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</p>
+    <h2 id="visitor-statistics">Visitor statistics</h2>
+    <p>We use Cloudflare Web Analytics to see how the site is used, so that we can improve it. We don’t use the figures for anything else. For each page you open, it records the page, the website that sent you there, your country, your type of device, your browser and operating system, and how quickly the page loaded. It doesn’t use cookies, store anything on your device, identify you or follow you to other websites.</p>
+    <p>To count a visit, your browser loads a small script from Cloudflare at <code>static.cloudflareinsights.com</code> and sends these figures to <code>cloudflareinsights.com</code>. Like any web host, Cloudflare receives your IP address and browser details when it does. Nothing about your collection is sent. Cloudflare handles the figures for us, and we can look back at them for up to six months.</p>
+    <p>Visits are never counted on this page or the Shared collection and Trade list pages, or when you open a link that carries a collection, a trade code or a proposed trade, because those links hold your cards after the <code>#</code>.</p>
+    <p>Under the UK Privacy and Electronic Communications Regulations (PECR), statistics that are only used to improve a website don’t need your consent, as long as you’re told about them and can say no. Under data protection law, we rely on our legitimate interest in knowing how the site is used. You can say no here at any time:</p>
+    <div class="doc__choice" id="stats-choice" hidden>
+      <div class="switch-row"><span><b id="stats-label">Count my visits</b><small>Turn this off and visits from this browser won’t be counted.</small></span><button type="button" class="switch" role="switch" id="stats-switch" aria-checked="true" aria-labelledby="stats-label" aria-describedby="stats-note"></button></div>
+      <p id="stats-note" role="status"></p>
+    </div>
+    <noscript><p>JavaScript is turned off in your browser, so your visits aren’t counted.</p></noscript>
+    <p>Your choice is saved in this browser, so you’ll need to make it again if you use another device or browser, or clear this site’s data. If your browser sends a Global Privacy Control signal, we treat that as a no.</p>
 
     <h2>What is stored on your device</h2>
     <p>To work, the checklist saves a small amount of information in your web browser:</p>
     <ul>
-      <li><b>Your collections and settings.</b> This covers which cards you have marked in each set, how many copies you own, and display choices such as your layout and theme. It is kept in your browser’s <i>local storage</i>.</li>
-      <li><b>Your trades.</b> If you use <b>Trade</b>, the trade you’re putting together, the last friend’s trade code you opened, the name you chose to show and your past trades are kept in local storage too.</li>
+      <li><b>Your collections and settings.</b> This covers which cards you have marked in each set, how many copies you own, the pages you’ve pinned, and display choices such as your layout and theme. It is kept in your browser’s <i>local storage</i>.</li>
+      <li><b>Your trades.</b> If you use <b>Trade</b>, the trade you’re putting together, the last friend’s trade code you opened, the name you chose to show and your past trades are kept in local storage too. So are your choices for any trade lists you make.</li>
+      <li><b>Your Portfolio history.</b> Once you’ve marked some cards, your collection’s value and card counts are saved in local storage on the days you visit, so <b>Portfolio</b> can show how they change.</li>
+      <li><b>Your choice about visitor statistics</b>, if you make one, in local storage.</li>
       <li><b>Copies of the site’s files and card pictures.</b> These let the checklist load quickly and work without an internet connection. They are kept in your browser’s cache storage, which a <i>service worker</i> manages. If you use the card scanner, the card recogniser (about 40 MB) and the card index for each game you scan are saved there too, so they only download once.</li>
     </ul>
     <p>This information stays on your device. It isn’t sent to us or anyone else, and it isn’t used to identify or track you. Storing it is strictly necessary to give you the service you asked for, so under the UK Privacy and Electronic Communications Regulations (PECR) and equivalent EU rules it doesn’t need your consent.</p>
 
     <h2>Cookies</h2>
-    <p>The checklist doesn’t set any cookies, for analytics, advertising or anything else, so there is no cookie banner. We don’t use advertising, social media widgets or tracking pixels. Apart from Cloudflare’s visitor statistics script (see above), fonts and scripts are served from this website, and card pictures come from this website, TCGdex, Lorcast and our own image site (see below).</p>
+    <p>The checklist doesn’t set any cookies, for analytics, advertising or anything else, so there is no cookie banner. The one exception could come from Cloudflare: if a visit looks like an attack, it may set a security cookie of its own while it checks. That is strictly necessary to protect the site. We don’t use advertising, social media widgets or tracking pixels. Apart from Cloudflare’s visitor statistics script (see above), fonts and scripts are served from this website, and card pictures come from this website, TCGdex, Lorcast and our own image site (see below).</p>
 
     <h2>Card pictures</h2>
     <p>Most Pokémon card pictures are loaded straight from <a href="https://tcgdex.dev" rel="noopener">TCGdex</a>, a free and open Pokémon card database, at <code>assets.tcgdex.net</code>. When your browser shows one of these pictures, it contacts TCGdex’s server, which, like any web host, receives technical information such as your IP address and browser type. Nothing about your collection is sent. Pictures that TCGdex doesn’t have are served from this website. Once a picture has loaded, the checklist keeps a copy on your device, so it isn’t downloaded again.</p>
@@ -82,9 +97,7 @@
     <p><b>Scan QR code</b> in <b>Import</b> works the same way: it uses the camera only while it’s open, reads the QR code on your device and never uploads or saves a picture. The QR reader (jsQR, an open-source library) is downloaded from this website like the rest of the site.</p>
     <p>You can withdraw camera permission at any time in your browser’s site settings for <code>bindertracker.co.uk</code>.</p>
 
-    <!-- <h2>Card prices, shop and social media links</h2> -->
     <h2>Card prices and social media links</h2>
-    <!-- <p>Card prices are downloaded when the site is built, from Cardmarket’s published price guide and from tcgcsv.com, which republishes TCGplayer’s market prices. They are then served from this website along with everything else, so looking at a price doesn’t contact anyone else. The <b>Cardmarket</b>, <b>TCGplayer</b>, <b>eBay UK</b> and <b>BR Trading Post</b> buttons in a card’s info open those websites in a new tab only when you tap them. BR Trading Post is a card shop run by the person who makes Binder Tracker, and its button searches the shop for the card’s name. Once you are on another website, its own privacy policy applies.</p> -->
     <p>Card prices are downloaded when the site is built, from Cardmarket’s published price guide and from tcgcsv.com, which republishes TCGplayer’s market prices. They are then served from this website along with everything else, so looking at a price doesn’t contact anyone else. The <b>Cardmarket</b>, <b>TCGplayer</b> and <b>eBay UK</b> buttons in a card’s info open those websites in a new tab only when you tap them. Once you are on another website, its own privacy policy applies.</p>
     <p>The <b>TikTok</b>, <b>Instagram</b> and <b>Facebook</b> buttons are plain links to Binder Tracker’s pages there. We don’t embed their widgets or tracking pixels, so they learn nothing about your visit unless you tap one, and then their own privacy policy applies.</p>
 
@@ -94,19 +107,36 @@
     <p><b>Share</b> on a character page works the same way. Its link holds the cards you’ve marked on that page, your goal for it and the name you type, if any, after the <code>#</code>, so they aren’t sent to the web server. Anyone who has the link can see those cards, and opening one someone sends you changes nothing in your own collection.</p>
     <p><b>Files</b> you export are saved to your own device. A file of your whole collection also holds your Portfolio value history and the pages you’ve pinned. What happens to links, codes and files afterwards is up to you.</p>
 
-    <h2>Hosting</h2>
-    <p>The site, and the Yu-Gi-Oh! image site at <code>img.bindertracker.co.uk</code>, are hosted on GitHub Pages, a service run by GitHub, Inc. The site’s pages are delivered through Cloudflare, which adds security protections. Like any web host, GitHub and Cloudflare receive technical information when your browser requests a page, such as your IP address and browser type, and may keep it in server logs for security and to run the service. We can’t see these logs. You can read how they handle this information in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a> and the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</p>
+    <h2 id="hosting">Hosting</h2>
+    <p>The site, and the Yu-Gi-Oh! image site at <code>img.bindertracker.co.uk</code>, are hosted on GitHub Pages, a service run by GitHub, Inc. The site’s pages are delivered through Cloudflare, which adds security protections. Like any web host, GitHub and Cloudflare receive technical information when your browser requests a page, such as your IP address and browser type, and may keep it in server logs for security and to run the service.</p>
+    <p>We can’t see GitHub’s logs. Cloudflare shows us traffic totals, and details of some requests, including ones it has blocked. Those details can include the IP address a request came from, the page and the browser, and they stay available to us for up to 31 days. We only use them to keep the site safe and working, which is our legitimate interest. We don’t copy them, or try to find out who anyone is.</p>
+    <p>You can read how these companies handle information in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a> and the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</p>
 
-    <h2>Children</h2>
-    <p>The checklist is suitable for collectors of all ages. It doesn’t collect personal information from anyone, including children.</p>
+    <h2 id="email">If you email us</h2>
+    <p>We receive your email address, your name if it’s shown, and whatever you write. We use them only to reply and to deal with what you’ve asked, which is our legitimate interest, or our legal duty if you’re using your data protection rights. Emails reach us through Cloudflare and are kept by our email provider. We delete them within 12 months of the last message, unless we need one for longer for a legal reason, such as a dispute.</p>
+
+    <h2>Information outside the UK</h2>
+    <p>GitHub and Cloudflare are based in the United States and handle information there and in other countries. Both have signed up to the UK Extension to the EU-U.S. Data Privacy Framework, which UK law accepts as protecting personal information sent to the US. TCGdex and Lorcast, which supply card pictures, may also use servers outside the UK.</p>
+
+    <h2 id="children">If you’re under 18</h2>
+    <p>The checklist is for collectors of all ages. We don’t ask how old you are, and your collection stays on your own device. A few tips:</p>
+    <ul>
+      <li>When you share a link or a trade code, use a nickname, not your full name.</li>
+      <li>Only share with people you know, and ask a parent or carer before you agree a trade or email us.</li>
+      <li>You can stop your visits being counted with the <a href="#visitor-statistics">Count my visits</a> switch.</li>
+    </ul>
 
     <h2>Your choices and rights</h2>
-    <p>We don’t hold any personal data about you, so there is nothing for us to access, correct or delete. You are in full control of the data on your device:</p>
+    <p>You are in full control of the data on your device:</p>
     <ul>
       <li>Use <b>Reset this set</b> in a set’s menu to clear that checklist.</li>
       <li>Clear this site’s data in your browser settings to remove everything, including saved card images.</li>
     </ul>
-    <p>If you have a question about this policy, please contact us through <a href="https://github.com/BenBrady96" rel="noopener">GitHub</a>. If you are in the UK, you also have the right to complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner’s Office</a>.</p>
+    <p>You can also ask us for a copy of any personal information we hold about you, or ask us to correct it, delete it or limit how we use it, and you can object to us using it. Email <a href="mailto:hello@bindertracker.co.uk">hello@bindertracker.co.uk</a> and we’ll reply within one month. It’s free. Visitor statistics don’t identify anyone, so we can’t find or delete yours, but you can use the <a href="#visitor-statistics">Count my visits</a> switch.</p>
+
+    <h2 id="complaints">Complaints</h2>
+    <p>If you’re unhappy with how we’ve handled your personal information, email <a href="mailto:hello@bindertracker.co.uk">hello@bindertracker.co.uk</a> with “Data protection complaint” in the subject. We’ll confirm we’ve received it within 30 days, look into it without undue delay and tell you the outcome.</p>
+    <p>You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commission</a> (the ICO), which regulates data protection in the UK, at any time.</p>
 
     <h2>Changes to this policy</h2>
     <p>If the checklist ever changes in a way that affects your privacy, for example by collecting more information, we will update this page and the date at the top before the change takes effect.</p>
@@ -124,7 +154,6 @@
     <a href="https://github.com/BenBrady96/pokemon-checklist-webpage" rel="noopener">Source on GitHub</a>
   </nav>
   <div class="footer-social"><span class="footer-social__label">Follow Binder Tracker</span><ul class="social-links"><li><a class="icon-btn" href="https://www.tiktok.com/@binder_tracker" target="_blank" rel="noopener" aria-label="Binder Tracker on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn" href="https://www.instagram.com/binder_tracker/" target="_blank" rel="noopener" aria-label="Binder Tracker on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn" href="https://www.facebook.com/profile.php?id=61595452449034" target="_blank" rel="noopener" aria-label="Binder Tracker on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li></ul></div>
-  <!-- <p>Like Binder Tracker? It’s free, with no ads. Support it by shopping at <a href="https://brtradingpost.co.uk/shop/" rel="noopener">BR Trading Post</a>.</p> -->
   <p><strong>Binder Tracker is an unofficial fan-made checklist.</strong> Not affiliated with, endorsed, sponsored, or approved by Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, Konami Digital Entertainment, Studio Dice, Shueisha, Disney or Ravensburger. Pokémon and all Pokémon card images © Pokémon / Nintendo / Creatures Inc. / GAME FREAK inc. Yu-Gi-Oh! and all Yu-Gi-Oh! card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Disney Lorcana and all Disney Lorcana card images © Disney, used under Ravensburger’s Community Code Policy.</p>
 </footer>
 </body>

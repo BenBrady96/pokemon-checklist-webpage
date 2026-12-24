@@ -7,6 +7,7 @@ const MAX_WIDTH = 480;
 const WORKERS = 6;
 const LARGE = 500;
 const KB_PER_PICTURE = 60;
+const FADE = 0.45;
 
 let dlg = null;
 let ctx = null;
@@ -85,6 +86,8 @@ async function jpegOf(url, signal) {
   c2d.fillStyle = '#fff';
   c2d.fillRect(0, 0, width, height);
   c2d.drawImage(bitmap, 0, 0, width, height);
+  c2d.fillStyle = `rgba(255, 255, 255, ${FADE})`;
+  c2d.fillRect(0, 0, width, height);
   bitmap.close?.();
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.8));
   if (!blob) throw new Error('jpeg');

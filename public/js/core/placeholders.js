@@ -8,6 +8,8 @@ const SCISSORS = 10;
 const SCISSORS_MM = (SCISSORS * 0.961) / MM;
 const CUT_HINT = '✂ Cut along the dashed lines';
 const SITE = 'bindertracker.co.uk';
+const MARK = ['PLACEHOLDER', 'NOT A REAL CARD'];
+const BAND_MM = 21;
 
 const INK = '0.13 0.13 0.13';
 const MUTED = '0.38 0.38 0.38';
@@ -111,12 +113,24 @@ export function placeholderPdf({ game, cards, style = 'outline', images = new Ma
     return ops;
   }
 
+  function bandOps(card, left, top) {
+    const cx = left + L.cw / 2;
+    const bandTop = top + (L.ch - BAND_MM) / 2;
+    const bandBottom = bandTop + BAND_MM;
+    const edge = (at) => `${num(x(left))} ${num(y(at))} m ${num(x(left + L.cw))} ${num(y(at))} l S\n`;
+    return `1 1 1 rg ${num(x(left))} ${num(y(bandBottom))} ${num(x(L.cw))} ${num(x(BAND_MM))} re f\n`
+      + `${INK} RG 0.75 w ${edge(bandTop)}${edge(bandBottom)}`
+      + `${paint(INK)}${centred(MARK[0], cx, bandTop + 7, 14, true)}${centred(MARK[1], cx, bandTop + 12.5, 11, true)}`
+      + `${paint(MUTED)}${block(card.numberText, { size: 9, min: 6, width: x(L.cw - 6), lines: 1 }, cx, bandTop + 18, 3.5)}`;
+  }
+
   function cellOps({ card, page, pocket }, left, top) {
     const image = style === 'picture' ? images.get(card.id) : null;
     if (image) {
       pictures++;
       const name = pdf.image(image.key, image);
-      return { ops: `q ${num(x(L.cw))} 0 0 ${num(x(L.ch))} ${num(x(left))} ${num(y(top + L.ch))} cm /${name} Do Q\n`, image: name };
+      const picture = `q ${num(x(L.cw))} 0 0 ${num(x(L.ch))} ${num(x(left))} ${num(y(top + L.ch))} cm /${name} Do Q\n`;
+      return { ops: picture + bandOps(card, left, top), image: name };
     }
     const cx = left + L.cw / 2;
     const where = `Page ${page} · Pocket ${pocket}`;

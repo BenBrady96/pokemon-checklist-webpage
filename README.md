@@ -21,7 +21,7 @@ Your collection is saved in your own browser, and the site works offline once yo
 - Standard, Master and Grand Master tiers, covering each game's extra versions: reverse holos, patterns and 1st Editions for Pokémon, every rarity for Yu-Gi-Oh!, and foils, Epic, Enchanted and Iconic cards for Lorcana
 - Character pages that collect every card of one character across all sets, such as every Mew, Dark Magician Girl or Mickey Mouse, plus artists, groups, archetypes and franchises. Cards marked there show in their own set too
 - Grid, list and binder page views, with copy counts for duplicates
-- Printable binder placeholders: A4 sheets of your missing cards at their real size, as full-colour paper copies of the cards or as outlines to save ink, to cut out and keep in the empty pockets
+- Printable binder placeholders: A4 sheets of your missing cards at their real size, as faded pictures marked as placeholders or as outlines to save ink, to cut out and keep in the empty pockets
 - Quick add for marking lots of cards at once, with undo
 - A card scanner that recognises cards through your camera, on your device
 - Collection value and cost to complete, from Cardmarket and TCGplayer market prices
@@ -32,16 +32,16 @@ Your collection is saved in your own browser, and the site works offline once yo
 
 ## Privacy
 
-The site sets no cookies and has no advertising or tracking. Visitor numbers are counted with Cloudflare Web Analytics, which is cookieless and doesn't identify anyone, and never runs on links that carry a collection or trade code. Your collection stays in your browser, and scanner photos are processed on your device and never uploaded. Card images load from TCGdex, Lorcast or Binder Tracker's own image site. Full details are in the [privacy policy](https://bindertracker.co.uk/privacy.html).
+The site sets no cookies and has no advertising or tracking. Visitor numbers are counted with Cloudflare Web Analytics, which is cookieless and doesn't identify anyone, never runs on links that carry a collection or trade code, and can be turned off on the privacy page. Your collection stays in your browser, and scanner photos are processed on your device and never uploaded. Card images load from TCGdex, Lorcast or Binder Tracker's own image site. Full details are in the [privacy policy](https://bindertracker.co.uk/privacy.html).
 
 ## Licence and credits
 
 The code is released under the [MIT Licence](LICENSE). That doesn't cover:
 
 - card images, names and logos, which belong to their owners
-- card data from [TCGdex](https://tcgdex.dev), [YGOPRODeck](https://ygoprodeck.com) and [LorcanaJSON](https://lorcanajson.org), Lorcana card images from [Lorcast](https://lorcast.com), and prices from [Cardmarket](https://www.cardmarket.com)'s price guide and from TCGplayer via [tcgcsv.com](https://tcgcsv.com)
+- card data from [TCGdex](https://tcgdex.dev), [YGOPRODeck](https://ygoprodeck.com) and [LorcanaJSON](https://lorcanajson.org), Lorcana card images from [Lorcast](https://lorcast.com), and prices from [Cardmarket](https://www.cardmarket.com)'s price guide and from TCGplayer via [tcgcsv.com](https://tcgcsv.com), converted with exchange rates from [Frankfurter](https://frankfurter.dev)
 - the Outfit font ([SIL Open Font License](public/fonts/OFL.txt))
-- `qrcode.js` (MIT, © Kazuhiko Arase)
+- `qrcode.js` ([MIT](public/js/vendor/qrcode.LICENSE), © Kazuhiko Arase)
 - jsQR ([Apache License 2.0](public/js/vendor/jsqr/LICENSE))
 - ONNX Runtime Web ([MIT](public/js/vendor/ort/LICENSE), © Microsoft)
 - the card scanner's DINOv2-small model by Meta AI (Apache License 2.0, see [LICENSE](public/data/scan/LICENSE) and [NOTICE](public/data/scan/NOTICE))

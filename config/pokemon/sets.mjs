@@ -248,12 +248,7 @@ const energyNotes = Object.fromEntries(Array.from({ length: 8 }, (_, i) => [pad(
 const CDN = 'https://dz3we2x72f7ol.cloudfront.net/expansions/30th-celebration/en-us';
 const TCGPLAYER_PHOTO = 'https://tcgplayer-cdn.tcgplayer.com/product';
 const SET_SECTIONS = new Set(['main', 'secret', 'classic', 'rgb']);
-const RGB_GALLERY = 'https://miketendo64.com/wp-content/uploads/2026/09/30th-Celebration_';
-const RGB_SOURCES = {
-  'rgb-r': `${RGB_GALLERY}Red-Mew.jpg`,
-  'rgb-g': `${RGB_GALLERY}Green-Mew.jpg`,
-  'rgb-b': `${RGB_GALLERY}Blue-Mew.jpg`,
-};
+const RGB_PHOTO = { 'rgb-r': 717607, 'rgb-g': 717608, 'rgb-b': 717609 };
 const CLASSIC_IMAGE = {
   c01: 14, c02: 1, c03: 5, c04: 15, c05: 7, c06: 24, c07: 29, c08: 2, c09: 6, c10: 25,
   c11: 3, c12: 22, c13: 10, c14: 11, c15: 18, c16: 19, c17: 20, c18: 21, c19: 16, c20: 4,
@@ -398,7 +393,7 @@ const THIRTIETH_CELEBRATION = {
   },
   imageSource(card) {
     if (card.section === 'classic') return `${CDN}/2M6P_Classic_EN_${CLASSIC_IMAGE[card.id]}-2x.png`;
-    if (card.rarity === 'RGB') return RGB_SOURCES[card.id];
+    if (card.rarity === 'RGB') return `${TCGPLAYER_PHOTO}/${RGB_PHOTO[card.id]}_in_1000x1000.jpg`;
     if (card.tcgdex) return [card.tcg, ORIGINAL_PHOTO[card.id]].filter(Boolean).map((id) => `${TCGPLAYER_PHOTO}/${id}_in_1000x1000.jpg`);
     return `${CDN}/2M6P_EN_${Number(card.id.slice(1))}-2x.png`;
   },

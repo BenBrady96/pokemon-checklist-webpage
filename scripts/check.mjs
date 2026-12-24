@@ -501,7 +501,7 @@ if (meg) {
 
 {
   const { withAnalytics } = await import('./lib/pages.mjs');
-  for (const file of [join(TEMPLATES, 'collection.html'), join(PUBLIC, 'privacy.html')]) {
+  for (const file of [join(TEMPLATES, 'collection.html'), join(PUBLIC, 'terms.html')]) {
     const page = await readFile(file, 'utf8');
     const live = withAnalytics(page, 'https://bindertracker.co.uk/');
     const name = relative(ROOT, file).split(sep).join('/');
@@ -511,6 +511,55 @@ if (meg) {
   }
   const loader = await readFile(join(PUBLIC, 'js', 'shared', 'analytics.js'), 'utf8');
   check(loader.includes("location.hash.includes('=')") && loader.includes('spa: false'), 'the analytics loader skips links that carry a code, and doesn’t follow URL changes');
+
+  const counts = ({ hash = '', signal, choice = null, blocked = false } = {}) => {
+    let added = 0;
+    const page = { currentScript: { dataset: { token: 'test' } }, createElement: () => ({ dataset: {} }), head: { append() { added++; } } };
+    const saved = { getItem(key) { if (blocked) throw new Error('blocked'); return key === 'bt:v1:nostats' ? choice : null; } };
+    new Function('document', 'location', 'navigator', 'localStorage', loader)(page, { hash }, { globalPrivacyControl: signal }, saved);
+    return added === 1;
+  };
+  check(counts() && counts({ choice: 'false' }) && counts({ hash: '#card-001' }), 'visits are counted by default, and after switching counting back on');
+  check(!counts({ choice: 'true' }), 'visits aren’t counted after opting out');
+  check(!counts({ signal: true }) && !counts({ blocked: true }), 'visits aren’t counted with Global Privacy Control on, or when the choice can’t be read');
+  check(!counts({ hash: '#c=abc' }), 'visits aren’t counted on links that carry cards');
+
+  const privacy = await readFile(join(PUBLIC, 'privacy.html'), 'utf8');
+  const choice = await readFile(join(PUBLIC, 'js', 'pages', 'privacy.js'), 'utf8');
+  const build = await readFile(join(ROOT, 'scripts', 'build.mjs'), 'utf8');
+  const uncounted = /const NO_ANALYTICS = new Set\(\[(.*?)\]\)/.exec(build)?.[1] ?? '';
+  check(['list/index.html', 'shared/index.html', 'privacy.html'].every((page) => uncounted.includes(`'${page}'`)), 'analytics never runs on the Trade list, Shared collection and privacy pages');
+  check(choice.includes("'bt:v1:nostats'") && privacy.includes('js/pages/privacy.js') && ['stats-choice', 'stats-switch', 'stats-note'].every((id) => privacy.includes(`id="${id}"`)), 'the privacy page has the Count my visits switch');
+  for (const name of ['privacy.html', 'terms.html']) {
+    check((await readFile(join(PUBLIC, name), 'utf8')).includes('href="mailto:hello@bindertracker.co.uk"'), `public/${name}: has a contact email`);
+  }
+}
+
+{
+  const { GAME_LOGOS } = await import('./lib/collections.mjs');
+  const IMAGE_HOSTS = new Set(['assets.tcgdex.net', 'tcgplayer-cdn.tcgplayer.com', 'dz3we2x72f7ol.cloudfront.net', 'ravensburger.cloud', 'upload.wikimedia.org']);
+  const approved = (url) => IMAGE_HOSTS.has(new URL(url).host);
+  const used = [...Object.values(GAME_LOGOS), ...[...CONFIG, ...COMING_SOON].flatMap((e) => [e.logo, ...Object.values(e.images || {})])].filter(Boolean);
+  for (const entry of CONFIG.filter((e) => e.curated?.imageSource)) {
+    for (const card of models.get(entry.id).cards) used.push(...[].concat(entry.curated.imageSource(card, models.get(entry.id).cardById)));
+  }
+  for (const file of (await readdir(join(ROOT, 'config'), { recursive: true })).filter((f) => /\.(mjs|json)$/.test(f))) {
+    const text = await readFile(join(ROOT, 'config', file), 'utf8');
+    used.push(...(text.match(/https?:\/\/[^\s'"`<>]+?\.(?:png|jpe?g|webp|svg|gif|avif)\b/gi) || []));
+  }
+  const strangers = [...new Set(used.filter((url) => !approved(url)).map((url) => new URL(url).host))];
+  check(used.length > 100 && !strangers.length, `images only come from approved hosts: ${strangers.join(', ')}`);
+}
+
+{
+  const shipped = [];
+  for (const dir of [TEMPLATES, join(PUBLIC, 'js'), join(PUBLIC, 'css')]) {
+    for (const file of await readdir(dir, { recursive: true })) if (/\.(html|js|css)$/.test(file) && !file.startsWith('vendor')) shipped.push(join(dir, file));
+  }
+  for (const file of await readdir(PUBLIC)) if (file.endsWith('.html')) shipped.push(join(PUBLIC, file));
+  const selling = [];
+  for (const file of shipped) if (/brtradingpost|br trading post/i.test(await readFile(file, 'utf8'))) selling.push(relative(ROOT, file).split(sep).join('/'));
+  check(shipped.length > 50 && !selling.length, `no shop links in shipped files, commented out or not: ${selling.join(', ')}`);
 }
 
 {
@@ -779,6 +828,8 @@ if (meg) {
     const picture = { key: 'check', bytes: new Uint8Array([255, 216, 255, 217]), width: 4, height: 5 };
     const pictured = bytesOf(placeholderPdf({ game: model.game, cards: cards.slice(0, 1), style: 'picture', images: new Map([[cards[0].card.id, picture]]), title: model.name, heading: model.name }).parts);
     check(pictured.includes(`q ${num(cw * MM)} 0 0 ${num(ch * MM)} `) && pictured.includes('/DCTDecode'), `${model.id}: a card picture fills its ${cw} × ${ch} mm placeholder`);
+    const band = pictured.slice(pictured.indexOf(' Do Q\n'));
+    check(pictured.includes(' Do Q\n') && band.includes('(PLACEHOLDER)') && band.includes('(NOT A REAL CARD)') && !pdf.includes('(NOT A REAL CARD)'), `${model.id}: every card picture is marked as a placeholder, over the picture`);
   }
   check(String(cardSize(GAMES.pokemon)) === '63,88' && (!GAMES.yugioh || String(cardSize(GAMES.yugioh)) === '59,86'), 'placeholders use each game’s card size');
 
