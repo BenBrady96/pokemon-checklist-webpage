@@ -9,7 +9,7 @@ import { initGestures } from './gestures.js';
 import { initViewer } from './viewer.js';
 import { initInfo } from './info.js';
 import { compute, percent, renderStats, missingText, duplicatesText } from './stats.js';
-import { initQuickAdd } from './quickadd.js';
+import { initQuickAdd, quickAddQty } from './quickadd.js';
 import { initOrder } from './order.js';
 import { initExport, openExport } from '../shared/export.js';
 import { initWants, openWants } from '../shared/wants.js';
@@ -830,10 +830,7 @@ function init() {
   });
   if (!COLLECTION.isView) initQuickAdd({
     onApply(action, counts) {
-      const entry = store.update([...counts].map(([id, n]) => {
-        const q = store.getQty(id);
-        return [id, action === 'add' ? q + n : action === 'owned' ? Math.max(q, 1) : 0];
-      }));
+      const entry = store.update([...counts].map(([id, n]) => [id, quickAddQty(action, store.getQty(id), n)]));
       closeDialog(document.getElementById('dlg-quickadd'));
       if (entry) onCommit(entry, { kind: 'quickadd' });
       else toast('No changes. Those cards were already marked that way.');

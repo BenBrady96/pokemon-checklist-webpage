@@ -179,13 +179,47 @@ function articleJsonLd({ url, siteUrl, crumb, parent, headline, description, ima
 
 function citations(guide) {
   const number = new Map(guide.sources.map((s, i) => [s.id, i + 1]));
-  const link = (id) => (number.has(id) ? `<sup class="cite"><a href="#source-${id}" aria-label="Source ${number.get(id)}">${number.get(id)}</a></sup>` : '');
-  return { link, text: (html) => html.replace(/\s*\[([a-z0-9-]+)\]/g, (match, id) => (number.has(id) ? link(id) : match)) };
+  const links = (ids) => ids.filter((id) => number.has(id)).map((id, i) => `<sup class="cite${i ? ' cite--next' : ''}"><a href="#source-${id}" aria-label="Source ${number.get(id)}">${number.get(id)}</a></sup>`).join('');
+  const text = (html) => html.replace(/(?:\s*\[[a-z0-9-]+\])+/g, (match) => {
+    const ids = [...match.matchAll(/\[([a-z0-9-]+)\]/g)].map((m) => m[1]);
+    return ids.every((id) => number.has(id)) ? links(ids) : match;
+  });
+  return { link: (id) => links([id]), links, text };
 }
 
 const checklistOpens = (guide) => (guide.fullList ? 'the card images are available' : 'the full card list is published');
 
-function guideSectionsHtml(entry, sealed, { today, sub = false, parts }) {
+const PRODUCT_GROUPS = [
+  ['Packs and blisters', /\b(pack|blister)s?\b/i],
+  ['Decks', /\bdecks?\b/i],
+  ['Collections', /\b(collection|tin)s?\b/i],
+  ['Boxes and bundles', /./],
+];
+const GROUPED_PRODUCTS = 5;
+
+function groupProducts(products) {
+  if (products.length < GROUPED_PRODUCTS) return [[null, products]];
+  const groups = new Map();
+  for (const p of products) {
+    const [heading] = PRODUCT_GROUPS.find(([, test]) => test.test(p.name));
+    groups.set(heading, [...(groups.get(heading) || []), p]);
+  }
+  return groups.size > 1 ? [...groups] : [[null, products]];
+}
+
+const guidePanel = (id, html) => `<section class="guide-panel" aria-labelledby="${id}">\n  ${html}\n  </section>`;
+
+const GUIDE_PARTS = {
+  dates: ['guide-dates', 'Key dates'],
+  about: ['guide-about', 'About'],
+  previews: ['guide-cards', 'Cards'],
+  products: ['guide-products', 'Products'],
+  japanese: ['guide-japan', 'In Japan'],
+  faq: ['guide-faq', 'FAQ'],
+  sources: ['guide-sources', 'Sources'],
+};
+
+function guideSections(entry, sealed, { today, sub = false, parts }) {
   const { guide } = entry;
   const cite = citations(guide);
   const name = escapeHtml(guide.name);
@@ -219,11 +253,11 @@ function guideSectionsHtml(entry, sealed, { today, sub = false, parts }) {
       const list = `<ol class="card-index__list guide-cards">${guide.previews.map((c) => `<li><span>No. ${c.num}</span> ${escapeHtml(c.name)}${c.rarity ? ` <small>${escapeHtml(c.rarity)}</small>` : ''}</li>`).join('')}</ol>`;
       if (guide.fullList) {
         return heading('guide-cards', `${name} card list`)
-          + `<p>Here are all ${count}, by card number${sources.map(cite.link).join('')}.${out ? '' : ' These come from listings made before release, so names can still change.'}</p>`
+          + `<p>Here are all ${count}, by card number${cite.links(sources)}.${out ? '' : ' These come from listings made before release, so names can still change.'}</p>`
           + `<details class="card-index"><summary>Full card list <small>${count}</small></summary>${list}</details>`;
       }
       return heading('guide-cards', `${name} cards revealed so far`)
-        + `<p>These are the ${count} shown so far, by card number${sources.map(cite.link).join('')}. The full list will be in the checklist.</p>`
+        + `<p>These are the ${count} shown so far, by card number${cite.links(sources)}. The full list will be in the checklist.</p>`
         + list;
     },
     products: () => {
@@ -238,19 +272,20 @@ function guideSectionsHtml(entry, sealed, { today, sub = false, parts }) {
       return heading('guide-products', `${name} products and prices`)
         + '<div class="guide-products"><table>'
         + `<thead><tr><th scope="col">Product</th><th scope="col">What’s inside</th>${hasRetail ? '<th scope="col">Shop price</th>' : ''}${priced ? '<th scope="col">Market price</th>' : ''}</tr></thead>`
-        + `<tbody>${guide.products.map((p) => '<tr>'
+        + groupProducts(guide.products).map(([group, products]) => `<tbody>${group ? `<tr class="guide-products__group"><th colspan="${2 + hasRetail + priced}" scope="rowgroup">${group}</th></tr>` : ''}${products.map((p) => '<tr>'
           + `<th scope="row"><a href="https://www.tcgplayer.com/product/${p.tcg}" rel="noopener">${p.name}</a></th>`
           + `<td data-label="What’s inside">${cite.text(p.contents)}</td>`
           + (hasRetail ? `<td class="guide-products__price" data-label="Shop price"><span class="guide-products__value">${retail(p)}</span></td>` : '')
           + (priced ? `<td class="guide-products__price" data-label="Market price"><span class="guide-products__value">${market(p)}</span></td>` : '')
-          + '</tr>').join('')}</tbody></table></div>`
+          + '</tr>').join('')}</tbody>`).join('')
+        + '</table></div>'
         + (notes.length ? `<p class="about__note">${notes.join(' ')}</p>` : '');
     },
     japanese: () => guide.japanese?.length && heading('guide-japan', `${name} in Japan`) + paragraphs(guide.japanese),
     faq: () => {
       const items = [
         [`When ${out ? 'did' : 'does'} ${name} come out?`, `${name} ${whenText(guide, out)}${cite.link(guide.releaseSource)}.${guide.releaseWindow && !out ? ' The exact date hasn’t been announced yet.' : ''}`],
-        [`Is there a ${name} checklist?`, `Yes. Binder Tracker’s free ${name} checklist opens on this page as soon as ${checklistOpens(guide)}. Like every checklist here, it has <b>no ads, no sign-up and no tracking</b>, works offline and keeps your collection on your own device.`],
+        [`Is there ${/^[aeiou]/i.test(guide.name) ? 'an' : 'a'} ${name} checklist?`, `Yes. Binder Tracker’s free ${name} checklist opens on this page as soon as ${checklistOpens(guide)}. Like every checklist here, it has <b>no ads, no sign-up and no tracking</b>, works offline and keeps your collection on your own device.`],
         ...(guide.faq || []).map(({ q, a }) => [q, cite.text(a)]),
       ];
       return heading('guide-faq', `${name} FAQ`) + items.map(([q, a]) => `<h3 class="guide-q">${q}</h3><p>${a}</p>`).join('\n  ');
@@ -259,7 +294,20 @@ function guideSectionsHtml(entry, sealed, { today, sub = false, parts }) {
       + `<p class="about__note">Facts checked on ${longDate(guide.updated)}.${out ? '' : ' Details can change before release.'}</p>`
       + sourceListHtml(guide.sources),
   };
-  return parts.map((part) => sections[part]()).filter(Boolean).join('\n  ');
+  return parts.map((part) => ({ part, html: sections[part]() })).filter((s) => s.html);
+}
+
+function guideFactsHtml(entry, { out, cite }) {
+  const { guide } = entry;
+  const game = GAMES[entry.game];
+  const noun = game.SERIES_NOUN || 'series';
+  const facts = [
+    [out ? 'Released' : 'Release date', escapeHtml(whenShort(guide))],
+    noun !== 'year' && entry.series !== 'Other' && [capitalise(noun), escapeHtml(entry.series)],
+    guide.cardCount && ['Cards', `${escapeHtml(guide.cardCount.text)}${cite.link(guide.cardCount.source)}`],
+    ['Products', guide.products.length || 'Not announced yet'],
+  ].filter(Boolean);
+  return `<dl class="guide-facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 }
 
 const linkMeta = (c, today) => {
@@ -278,9 +326,9 @@ function moreSetsHtml(entry, catalog) {
   if (!sets.length) return '';
   const named = inSeries.length && entry.series !== 'Other';
   const series = escapeHtml(named ? entry.series : GAMES[entry.game].name);
-  return `<h2 id="guide-more">More ${series} checklists</h2>`
+  return guidePanel('guide-more', `<h2 id="guide-more">More ${series} checklists</h2>`
     + `<p>These ${named ? `${series} ` : ''}sets already have free checklists:</p>`
-    + `<ul class="guide-more">${sets.map((c) => setLinkHtml(c)).join('')}</ul>`;
+    + `<ul class="guide-more">${sets.map((c) => setLinkHtml(c)).join('')}</ul>`);
 }
 
 const RELATED_SETS = 8;
@@ -336,14 +384,22 @@ export async function comingSoonPage(entry, { siteUrl = DEFAULT_URL, today = iso
     : `${game.name} ${guide.name} ${whenText(guide, out, LONG_DATE)}. Everything revealed so far, plus a free checklist at launch with no ads, no sign-up and no tracking.`);
   const modified = [guide.updated, sealed?.updated].filter(Boolean).sort().at(-1);
   const jsonLd = articleJsonLd({ url, siteUrl, crumb: guide.name, parent: { name: game.name, item: `${siteUrl}${entry.game}/` }, headline, description, image: ogImage, published: guide.published, modified });
+  const logo = `img/sets/${entry.id}/logo.webp`;
+  const sections = guideSections(entry, sealed, { today, parts: Object.keys(GUIDE_PARTS) });
+  const panels = (list) => list.map(({ part, html }) => guidePanel(GUIDE_PARTS[part][0], html)).join('\n  ');
   const body = [
+    '<div class="guide-head">',
     `<p class="guide-kicker"><span class="soon-pill">${out ? 'Out now · checklist coming soon' : 'Checklist coming soon'}</span></p>`,
-    `<h1>${name}: ${topic}</h1>`,
-    `<p class="doc__updated">${escapeHtml(game.name)} · ${game.SERIES_NOUN === 'year' ? '' : `${escapeHtml(entry.series)} ${game.SERIES_NOUN || 'series'} · `}Facts checked ${longDate(guide.updated)}</p>`,
-    `<p class="doc__lead"><b>${name} ${whenText(guide, out)}.</b>${cite.link(guide.releaseSource)} The free ${name} checklist opens on this page as soon as ${checklistOpens(guide)}, with no ads, no sign-up and no tracking.</p>`,
-    guideSectionsHtml(entry, sealed, { today, parts: ['dates', 'about', 'previews', 'products', 'japanese', 'faq'] }),
+    (await exists(join(PUBLIC, logo))) ? `<img class="guide-logo" src="${logo}" alt="" decoding="async">` : '',
+    `<h1>${name} <small>${capitalise(topic)}</small></h1>`,
+    `<p class="doc__updated">${escapeHtml(game.name)} · Facts checked ${longDate(guide.updated)}</p>`,
+    '</div>',
+    guideFactsHtml(entry, { out, cite }),
+    `<p class="doc__lead"><b>${name} ${whenText(guide, out)}.</b>${cite.link(guide.releaseSource)} The free ${name} checklist opens on this page as soon as ${checklistOpens(guide)}.</p>`,
+    `<nav class="guide-jump" aria-label="On this page">${sections.map(({ part }) => `<a class="chip" href="#${GUIDE_PARTS[part][0]}">${GUIDE_PARTS[part][1]}</a>`).join('')}</nav>`,
+    panels(sections.filter((s) => s.part !== 'sources')),
     moreSetsHtml(entry, catalog),
-    guideSectionsHtml(entry, sealed, { today, parts: ['sources'] }),
+    panels(sections.filter((s) => s.part === 'sources')),
     '<p class="doc__back"><a class="btn btn--ghost" href="./">← Back to Binder Tracker</a></p>',
   ].filter(Boolean).join('\n  ');
   const html = fill(template, {
@@ -370,23 +426,22 @@ export async function guidePage(guide, { siteUrl = DEFAULT_URL } = {}) {
   const url = `${siteUrl}${guide.id}/`;
   const ogImage = `${siteUrl}${await ogImageFor(guide.id)}`;
   const cite = citations(guide);
-  const sections = guide.sections.map((s) => [
+  const sections = guide.sections.map((s) => guidePanel(s.id, [
     `<h2 id="${s.id}">${s.heading}</h2>`,
     ...(s.paragraphs || []).map((p) => `<p>${cite.text(p)}</p>`),
     s.list ? `<ul>${s.list.map((item) => `<li>${cite.text(item)}</li>`).join('')}</ul>` : '',
-  ].filter(Boolean).join('\n  '));
+  ].filter(Boolean).join('\n  ')));
   const contents = [...guide.sections.map((s) => [s.id, s.heading]), ['guide-faq', 'FAQ'], ['guide-sources', 'Sources']];
   const body = [
+    '<div class="guide-head">',
     `<h1>${guide.headline}</h1>`,
     `<p class="doc__updated">${escapeHtml(game.name)} · Facts checked ${longDate(guide.updated)}</p>`,
+    '</div>',
     `<p class="doc__lead">${cite.text(guide.lead)}</p>`,
     `<nav class="guide-toc" aria-labelledby="guide-toc-title"><h2 id="guide-toc-title">On this page</h2><ol>${contents.map(([id, text]) => `<li><a href="#${id}">${text}</a></li>`).join('')}</ol></nav>`,
     ...sections,
-    '<h2 id="guide-faq">FAQ</h2>',
-    ...guide.faq.map(({ q, a }) => `<h3 class="guide-q">${q}</h3><p>${cite.text(a)}</p>`),
-    '<h2 id="guide-sources">Sources</h2>',
-    `<p class="about__note">Facts checked on ${longDate(guide.updated)}.</p>`,
-    sourceListHtml(guide.sources),
+    guidePanel('guide-faq', ['<h2 id="guide-faq">FAQ</h2>', ...guide.faq.map(({ q, a }) => `<h3 class="guide-q">${q}</h3><p>${cite.text(a)}</p>`)].join('\n  ')),
+    guidePanel('guide-sources', `<h2 id="guide-sources">Sources</h2>\n  <p class="about__note">Facts checked on ${longDate(guide.updated)}.</p>\n  ${sourceListHtml(guide.sources)}`),
     '<p class="doc__back"><a class="btn btn--ghost" href="./">← Back to Binder Tracker</a></p>',
   ].join('\n  ');
   const html = fill(template, {
@@ -419,7 +474,7 @@ function collectionTitle(raw, model, game) {
 export async function collectionPage(id, { siteUrl = DEFAULT_URL, today = isoToday() } = {}) {
   const [template, body, raw, prices, catalog] = await Promise.all([readFile(join(TEMPLATES, 'collection.html'), 'utf8'), collectionBody(), loadRaw(id), readJson(join(dataDir(id), 'prices.json')), loadCatalog()]);
   const entry = CONFIG.find((e) => e.id === id);
-  const launchGuide = entry?.guide ? guideSectionsHtml(entry, await sealedPrices(id), { today, sub: true, parts: ['dates', 'products', 'sources'] }) : '';
+  const launchGuide = entry?.guide ? guideSections(entry, await sealedPrices(id), { today, sub: true, parts: ['dates', 'products', 'sources'] }).map((s) => s.html).join('\n  ') : '';
   const model = await loadModel(id, { raw, links: true });
   const game = GAMES[raw.game];
   const url = `${siteUrl}${id}/`;
@@ -769,7 +824,7 @@ export async function viewBrowsePage(gameId, { siteUrl = DEFAULT_URL } = {}) {
     jsonLd: jsonScript(jsonLd),
     game: gameId,
     heroTitle: 'Browse by character',
-    heroText: `Every ${game.shortName} card of one character, across all sets. Cards you mark here save to their own sets too.`,
+    heroText: `Every ${game.shortName} card of one character, across all sets.`,
     searchPlaceholder: 'Find a character…',
     searchLabel: 'Find a character',
     noMatchText: 'Nothing matches',
@@ -878,6 +933,9 @@ const disclaimers = (games) => games.map((g) => GAMES[g].disclaimer).join(' ');
 const liveGames = (catalog) => LIVE_GAMES.map((id) => catalog.games.find((g) => g.id === id)).filter(Boolean);
 const gameNames = (catalog) => list(liveGames(catalog).map((g) => GAMES[g.id].shortName));
 
+const ABOUT_TAGS = ['No ads', 'No sign-up', 'No tracking', 'Card scanner', 'Collection value', 'Trade checker', 'Works offline', 'Export or share'];
+const aboutTagsHtml = `  <ul class="tally about__tags">${ABOUT_TAGS.map((tag) => `<li>${tag}</li>`).join('')}</ul>`;
+
 const FEATURES = [
   'No ads, no sign-up and no tracking',
   'Copy counts for duplicates and trades',
@@ -925,12 +983,6 @@ export async function rootPage({ siteUrl = DEFAULT_URL } = {}) {
       },
     ],
   };
-  const about = [
-    `Binder Tracker is a free card checklist and collection tracker for ${escapeHtml(names)}. Every set has its own checklist, with card images, rarities and Cardmarket and TCGplayer prices.`,
-    ...liveGames(catalog).map((g) => `<a href="${g.id}/"><b>${escapeHtml(g.name)} checklists</b></a>: ${GAME_PAGES[g.id].rootText}`),
-    'Scan a card with your camera to add it, count your duplicates, see what your collection is worth in pounds, dollars or euros, and swap trade codes with friends to check a trade is fair.',
-    'There are <b>no ads, no sign-up and no tracking</b>. Your collection stays on your device, it works on phones and computers even offline, and <b>Export or share</b> moves it to another device as a link, code, QR code or file.',
-  ];
   return fill(template, {
     title: `Free ${names} Card Checklists & Collection Tracker | Binder Tracker`,
     description,
@@ -939,10 +991,10 @@ export async function rootPage({ siteUrl = DEFAULT_URL } = {}) {
     twitterDescription: `Free checklists for every English ${names} set. No ads, no sign-up, no tracking.`,
     imageAlt: `Binder Tracker: card checklists for ${names}`,
     jsonLd: jsonScript(jsonLd),
-    heroText: `Free checklists for every English ${names} set. Tick off what you own, track spare copies and see what your collection is worth. No ads, no sign-up, no tracking.`,
+    heroText: `Free checklists for every English ${names} set.`,
     games: gameButtonsHtml(catalog),
     aboutTitle: 'About Binder Tracker',
-    aboutHtml: about.map((p) => `  <p>${p}</p>`).join('\n'),
+    aboutHtml: `  <p>A free card checklist and collection tracker for ${escapeHtml(names)}.</p>\n${aboutTagsHtml}`,
     footerGuides: footerGuides(games, games.length > 1),
     footerSocials,
     menuGuides: menuGuides(games),
@@ -1011,7 +1063,7 @@ export async function gamePage(gameId, { siteUrl = DEFAULT_URL, today = isoToday
     browseToggle: browseToggle(gameId, 'sets'),
     collections: collectionsHtml(catalog, await setValues(catalog), soon, today),
     aboutTitle: page.aboutTitle,
-    aboutHtml: page.about.map((p) => `  <p>${p}</p>`).join('\n'),
+    aboutHtml: [...page.about.map((p) => `  <p>${p}</p>`), aboutTagsHtml].join('\n'),
     footerGuides: footerGuides([gameId]),
     footerSocials,
     menuGuides: menuGuides([gameId]),

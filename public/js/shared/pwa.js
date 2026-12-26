@@ -23,7 +23,14 @@ const isInstalled = () => navigator.standalone === true
 
 export function initPWA() {
   if (!offlineSupported()) return;
+  if (!navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', savePage, { once: true });
   navigator.serviceWorker.register(asset('sw.js'), { scope: ROOT }).catch(() => {});
+}
+
+function savePage() {
+  const files = performance.getEntriesByType('resource').map((entry) => entry.name)
+    .filter((url) => url.startsWith(asset('data/')) || url.startsWith(asset('img/sets/')));
+  for (const url of new Set([location.origin + location.pathname, ...files])) fetch(url).catch(() => {});
 }
 
 addEventListener('beforeinstallprompt', (e) => {

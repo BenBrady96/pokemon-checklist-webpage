@@ -5,6 +5,7 @@ import { COMING_SOON, CONFIG, GAMES, LIVE_GAMES, loadCatalog, loadModel, loadRaw
 import { GUIDES } from '../config/guides/index.mjs';
 import { IMAGES_REPO, PUBLIC, ROOT, TEMPLATES, exists, readJson } from './lib/util.mjs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const element = () => ({ addEventListener() {}, append() {}, querySelector: element, querySelectorAll: () => [], setAttribute() {}, classList: { add() {}, remove() {}, toggle() {} }, style: { setProperty() {} }, dataset: {} });
 globalThis.window ??= { addEventListener() {} };
@@ -25,7 +26,9 @@ Object.defineProperty(globalThis, 'localStorage', {
 
 const { encodeCollection, decodeCode, resolveCode, parseSyncText, parseBackup, collectionBytes, toBase64Url } = await import('../public/js/core/codec.js');
 const { backupFile, mergeBackupPins } = await import('../public/js/core/transfer.js');
-const { parseQuickAdd } = await import('../public/js/set/quickadd.js');
+const { parseQuickAdd, quickAddQty } = await import('../public/js/set/quickadd.js');
+const { tierWorth } = await import('../public/js/core/worth.js');
+const { ratesOf, valueUsd } = await import('../public/js/core/pricing.js');
 
 let failures = 0;
 let checks = 0;
@@ -180,6 +183,22 @@ if (meg) {
   check(r.counts.size === 6 && r.counts.get('001-rh') === 1 && !r.counts.has('003-rh') && r.counts.get('188') === 2 && !r.invalid.length, 'Mega Evolution quick add with reverse holos');
   check(parseQuickAdd('R3', meg).invalid.length === 1 && parseQuickAdd('R180-R200', meg).invalid.length === 1, 'Mega Evolution quick add rejects missing reverse holos and numbers past the set');
 }
+check(quickAddQty('owned', 0, 2) === 2 && quickAddQty('owned', 3, 2) === 3 && quickAddQty('owned', 1, 1) === 1, 'Mark owned counts the copies typed and never lowers a count');
+check(quickAddQty('add', 1, 2) === 3 && quickAddQty('missing', 3, 1) === 0, 'Add +1 each adds the copies typed and Mark missing clears them');
+if (meg) {
+  const megKey = `bt:v1:c:${meg.id}`;
+  const megPrices = await readJson(join(PUBLIC, 'data', meg.id, 'prices.json'));
+  const usdOf = (c) => valueUsd(megPrices.cards[c.id], ratesOf(megPrices));
+  const priced = (tier) => meg.getTier(tier).cards.find((c) => usdOf(c) > 0 && (tier === 'standard' || !meg.inTier(c, 'standard')));
+  const [inside, outside] = [priced('standard'), priced('grand')];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => ({ ok: true, json: () => readJson(fileURLToPath(url)) });
+  localStorage.setItem(megKey, JSON.stringify({ v: 1, q: { [inside.id]: 3, [outside.id]: 1 }, updated: 1 }));
+  const [standard, grand] = [await tierWorth(meg.id, 'standard'), await tierWorth(meg.id, 'grand')];
+  check(standard === usdOf(inside) && Math.abs(grand - standard - usdOf(outside)) < 0.001, `a set tile’s value counts each card in the chosen tier once (got ${standard} and ${grand})`);
+  localStorage.removeItem(megKey);
+  globalThis.fetch = realFetch;
+}
 const today = new Date().toISOString().slice(0, 10);
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && !Number.isNaN(Date.parse(s));
 const textsOf = (value) => (typeof value === 'string' ? [value]
@@ -211,7 +230,7 @@ for (const entry of [...COMING_SOON, ...CONFIG.filter((e) => e.guide)]) {
   check(guide.name && isDate(guide.released) && isDate(guide.updated) && isDate(guide.published), `${id}: guide has a name and release, published and checked dates`);
   checkSources(id, guide, [
     ...citedIn(guide),
-    guide.releaseSource, guide.productsSource,
+    guide.releaseSource, guide.productsSource, guide.cardCount?.source,
     ...[...(guide.dates || []), ...(guide.previews || [])].map((x) => x.source),
     ...guide.products.flatMap((p) => (p.rrp || []).map((r) => r.source)),
   ].filter(Boolean));
@@ -220,6 +239,7 @@ for (const entry of [...COMING_SOON, ...CONFIG.filter((e) => e.guide)]) {
   check(!guide.products.length || guide.productsSource, `${id}: a guide with products names the source of their contents (productsSource)`);
   check(!guide.productGroups || (Array.isArray(guide.productGroups) && guide.productGroups.every(Number.isInteger)), `${id}: productGroups is a list of TCGplayer group ids`);
   check(!guide.releaseWindow || (guide.releaseWindow.short && guide.releaseWindow.long), `${id}: a release window has a short and a long form`);
+  check(!guide.cardCount || (typeof guide.cardCount.text === 'string' && guide.cardCount.text && guide.cardCount.source), `${id}: cardCount has a text and a source`);
   check(new Set(guide.products.map((p) => p.tcg)).size === guide.products.length, `${id}: guide products aren't listed twice`);
   if (!live) {
     const key = entry.syncKey || '';

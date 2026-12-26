@@ -14,6 +14,7 @@ export default {
     'Konami lists 6 Secret Rares, 10 Secret Rare chibi variant art cards, 14 Ultra Rares, 21 Super Rares, 100 Rares and one card that comes only as a Starlight Rare. 15 cards also come as Collector’s Rares, and 7 in extended art as Ultra Rares and Starlight Rares [konami].',
     'Packs have a suggested retail price of $4.49 in the US [konami], and ICv2 reports that display boxes retail for $107.76 [icv2].',
   ],
+  cardCount: { text: '153', source: 'konami' },
   productsSource: 'tcgplayer',
   products: [
     { tcg: 736728, name: 'Booster Pack (1st Edition)', contents: '7 cards: 1 foil card and 6 Rares [konami].' },

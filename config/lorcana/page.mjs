@@ -7,15 +7,12 @@ export default {
   imageAlt: 'Binder Tracker: card checklists for Disney Lorcana sets',
   pageName: 'Disney Lorcana TCG Checklists',
   heroTitle: 'Every Lorcana card in your binder, <span class="brand__gold">ticked off</span>',
-  heroText: ({ expansions }) => `Free Disney Lorcana card checklists for all ${expansions} sets, from The First Chapter to today. Tick off what you own, track spare copies and see what your collection is worth. No ads, no sign-up, no tracking.`,
+  heroText: ({ expansions }) => `Free checklists for all ${expansions} sets, from The First Chapter to today.`,
   search: 'Find a set, e.g. Fabled or Hyperia City',
   span: 'The First Chapter to today',
-  rootText: 'every English set from The First Chapter to today, with foils, Epic, Enchanted and Iconic cards, Illumineer’s Quest and promos.',
   aboutTitle: 'About Binder Tracker',
   about: [
-    'Binder Tracker is a free card checklist and collection tracker, with a checklist for every English Disney Lorcana set since The First Chapter. Each one has card images, rarities and Cardmarket and TCGplayer prices, and there are checklists for Illumineer’s Quest and the numbered promo series too.',
+    'A free checklist for every English Disney Lorcana set since The First Chapter, plus Illumineer’s Quest and the numbered promo series.',
     'Pick what you’re collecting in each set: the <b>Standard set</b> (the main set), the <b>Master set</b> (the main set plus the foil of each card) or the <b>Grand Master set</b> (every card, adding the Epic, Enchanted and Iconic cards).',
-    'Scan a card with your camera to add it, count your duplicates, see what your collection is worth in pounds, dollars or euros, and swap trade codes with friends to check a trade is fair.',
-    'There are <b>no ads, no sign-up and no tracking</b>. Your collection stays on your device, it works on phones and computers even offline, and <b>Export or share</b> moves it to another device as a link, code, QR code or file.',
   ],
 };

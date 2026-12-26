@@ -139,7 +139,7 @@ export default {
     { id: 'tcgplayer', publisher: 'TCGplayer', title: 'How to Spot Fake Pokémon Cards', url: 'https://www.tcgplayer.com/content/article/How-to-Spot-Fake-Pok%C3%A9mon-Cards/0b3c551c-39e2-4949-ac46-3cb27e215b04/', date: '2026-05-13' },
     { id: 'pokemon-support', publisher: 'Pokémon Support', title: 'Did I purchase fake or counterfeit cards?', url: 'https://support.pokemon.com/hc/en-us/articles/360002068953-Did-I-purchase-fake-or-counterfeit-cards-' },
     { id: 'pokemon-database', publisher: 'Pokémon.com', title: 'Pokémon TCG card database', url: 'https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/' },
-    { id: 'sv-changes', publisher: 'Pokémon.com', title: 'Pokémon TCG: Scarlet &amp; Violet brings changes to the Pokémon Trading Card Game', url: 'https://www.pokemon.com/us/pokemon-news/pokemon-tcg-scarlet-violet-brings-changes-to-the-pokemon-trading-card-game' },
+    { id: 'sv-changes', publisher: 'Pokémon.com', title: 'Pokémon TCG: Scarlet & Violet brings changes to the Pokémon Trading Card Game', url: 'https://www.pokemon.com/us/pokemon-news/pokemon-tcg-scarlet-violet-brings-changes-to-the-pokemon-trading-card-game' },
     { id: 'icv2', publisher: 'ICv2', title: 'Pokémon TCG card counterfeiting surged in 2025', url: 'https://www.icv2.com/articles/news/view/62339/pokemon-tcg-card-counterfeiting-surged-2025', date: '2026-05-08' },
     { id: 'wargamer', publisher: 'Wargamer', title: 'How to identify fake Pokémon cards', url: 'https://www.wargamer.com/pokemon-trading-card-game/fake-pokemon-cards', date: '2025-01-31' },
     { id: 'oneesports', publisher: 'ONE Esports', title: 'How to tell if a Pokémon card is fake', url: 'https://www.oneesports.gg/gaming/how-to-tell-if-a-pokemon-card-is-fake/', date: '2025-01-15' },

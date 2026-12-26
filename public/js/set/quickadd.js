@@ -56,6 +56,8 @@ export function parseQuickAdd(text, collection = COLLECTION) {
   return { counts, invalid };
 }
 
+export const quickAddQty = (action, owned, copies) => ({ add: owned + copies, owned: Math.max(owned, copies), missing: 0 })[action];
+
 export function initQuickAdd({ onApply }) {
   const dlg = document.getElementById('dlg-quickadd');
   const input = document.getElementById('quickadd-input');

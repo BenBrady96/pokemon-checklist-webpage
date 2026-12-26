@@ -13,6 +13,7 @@ export default {
     'It brings back Yami Marik’s monsters with 10 new Sun God cards [icv2][tcgplayer], including The Immortal Sun God and Lava Golem Steelcage of the Sun God, alongside The Winged Dragon of Ra [konami]. Soulburner’s Salamangreats get new cards, the Sinful Spoils story carries on with the new Winter Raven theme, and the Celestigard Xyz Monsters make their world premiere, led by the Rank 5 Celestigard Star-Eclipsing Aetos Dios [konami][tcgplayer].',
     'Each pack has 9 cards and a booster box holds 24 packs [tcgplayer]. Packs have a suggested retail price of $4.49 in the US [konami].',
   ],
+  cardCount: { text: '100', source: 'konami' },
   productsSource: 'tcgplayer',
   products: [
     { tcg: 736403, name: 'Booster Pack (1st Edition)', contents: '9 random cards.' },

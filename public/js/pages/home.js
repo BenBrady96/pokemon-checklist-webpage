@@ -12,7 +12,7 @@ import { initDialogs, openDialog, toast, hideLoader } from '../shared/ui.js';
 import { initPWA, initInstallBanner } from '../shared/pwa.js';
 import { recordSnapshot } from '../core/history.js';
 import { formatMoney, tierValues } from '../core/pricing.js';
-import { collectionWorth, withLinkedWorth } from '../core/worth.js';
+import { collectionWorth, tierWorth } from '../core/worth.js';
 import { initHeader, showWorth } from '../shared/header.js';
 import { plural, formatAgo } from '../shared/format.js';
 import { tileHtml, viewTileHtml } from '../shared/tiles.js';
@@ -69,14 +69,16 @@ async function loadRootValues(ids) {
   paintValues();
 }
 
+const chosenTier = (c) => storage.getPrefs().tiers[c.id] || c.defaultTier;
+
 function valueText(c) {
-  const { currency, tiers } = storage.getPrefs();
+  const { currency } = storage.getPrefs();
   const value = setValueOf(c);
-  const total = value && (value.tiers[tiers[c.id]] ?? value.tiers[c.defaultTier]);
+  const total = value?.tiers[chosenTier(c)];
   const whole = total == null ? '' : formatMoney(total, { currency, rates: value.rates, short: true, approx: true });
   const worth = worthById.get(c.id);
   if (!worth?.loaded || !worth.unique) return whole;
-  const mine = formatMoney(worth.usd, { currency, rates: worth.rates, short: true });
+  const mine = formatMoney(worth.tierUsd, { currency, rates: worth.rates, short: true });
   return whole ? `${mine} of ${whole}` : mine;
 }
 
@@ -92,22 +94,31 @@ function paintValues() {
   }
 }
 
+async function withTierWorth(worth) {
+  const c = entryById(catalog, worth.id);
+  const tier = chosenTier(c);
+  const summary = storage.readRecord(c.id)?.summary;
+  const allInTier = !c.linked && summaryIsCurrent(c, summary) && summary.tier === tier && summary.owned === worth.unique;
+  try {
+    return { ...worth, tierUsd: allInTier ? worth.once : await tierWorth(c.id, tier) };
+  } catch {
+    return { ...worth, loaded: false };
+  }
+}
+
 async function refreshWorth() {
   if (!catalog.collections.length) return;
   const run = ++worthRun;
   const ids = storage.storedCollections().map(({ id }) => id).filter((id) => entryById(catalog, id));
   const worth = await collectionWorth(ids);
   if (run !== worthRun) return;
-  const linked = await Promise.all(worth.sets.map((s) => {
-    const homes = entryById(catalog, s.id)?.linked?.map((id) => entryById(catalog, id)).filter(Boolean);
-    return homes?.length ? withLinkedWorth(s, homes) : s;
-  }));
-  if (run !== worthRun) return;
-  worthById.clear();
-  for (const s of linked) worthById.set(s.id, s);
-  paintValues();
   if (worth.loaded) recordSnapshot(worth);
   showWorth(worth);
+  const sets = await Promise.all(worth.sets.map(withTierWorth));
+  if (run !== worthRun) return;
+  worthById.clear();
+  for (const s of sets) worthById.set(s.id, s);
+  paintValues();
 }
 
 const summaryIsCurrent = (c, summary) => Boolean(summary) && c.tiers.some((t) => t.id === summary.tier && t.count === summary.total);

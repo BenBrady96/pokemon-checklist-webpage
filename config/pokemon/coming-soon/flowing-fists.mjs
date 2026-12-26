@@ -19,6 +19,7 @@ export default {
     { num: 58, name: 'Mega Lucario Z ex', source: 'serebii' },
     { num: 68, name: 'Mega Garchomp Z ex', source: 'serebii' },
   ],
+  cardCount: { text: '110+', source: 'expansion' },
   productsSource: 'tcgplayer',
   products: [
     { tcg: 735046, name: 'Booster Pack', contents: '10 random cards.' },

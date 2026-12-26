@@ -8,6 +8,7 @@ export default {
     { date: '2027-04-28', text: 'Official Tournament Stores start selling Pride and Soul.', source: 'konami' },
     { date: '2027-04-30', text: 'Release day: Pride and Soul goes on sale everywhere and becomes legal in Konami tournaments.', source: 'konami' },
   ],
+  cardCount: { text: '100', source: 'konami' },
   about: [
     'Pride and Soul is a Yu-Gi-Oh! TCG core booster set built around Blue-Eyes [konami][icv2], with 100 cards: 10 Secret Rares, 14 Ultra Rares, 26 Super Rares and 50 Commons. 5 of the cards also come as extended art Ultra Rares and Starlight Rares, and 20 more as Starlight Rares [konami].',
     'Cards shown so far include Blue-Eyes Chaos MAXIMUM Dragon, Neo Blue-Eyes Hyper Ultimate Dragon, Neo Chaos Form, Krystal Cloud Dragon, Assault Slash Wyvern, Saggi the Dark Clown of Sacrifice and the Field Spell Endless Darkness [konami]. Blue-Eyes Chaos MAXIMUM Dragon has 4000 ATK and inflicts piercing battle damage [icv2].',

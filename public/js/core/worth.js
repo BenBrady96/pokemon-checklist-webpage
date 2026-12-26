@@ -1,38 +1,32 @@
-import { fetchPrices } from './collection.js';
+import { fetchCollection, fetchPrices } from './collection.js';
 import * as storage from './storage.js';
 import { CURRENCIES, ratesOf, sourceCurrency, valueUsd } from './pricing.js';
 
 async function setWorth(id) {
   const prices = await fetchPrices(id);
   const worth = {
-    id, usd: 0, rates: ratesOf(prices), unique: 0, copies: 0, unpriced: 0, loaded: Boolean(prices?.cards),
+    id, usd: 0, once: 0, rates: ratesOf(prices), unique: 0, copies: 0, unpriced: 0, loaded: Boolean(prices?.cards),
     updated: prices?.updated || null, cmUpdated: prices?.cmUpdated || null, cardmarket: sourceCurrency(prices) === 'eur',
   };
   for (const [cardId, n] of Object.entries(storage.readCounts(id))) {
     worth.unique++;
     worth.copies += n;
     const usd = valueUsd(prices?.cards?.[cardId], worth.rates);
-    if (usd == null) worth.unpriced++;
-    else worth.usd += usd * n;
+    if (usd == null) {
+      worth.unpriced++;
+      continue;
+    }
+    worth.usd += usd * n;
+    worth.once += usd;
   }
   return worth;
 }
 
-export async function withLinkedWorth(worth, homes) {
-  const prices = await fetchPrices(worth.id);
-  const out = { ...worth };
-  for (const home of homes) {
-    for (const [cardId, n] of Object.entries(storage.readCounts(home.id))) {
-      const entry = prices?.cards?.[`${home.syncKey}_${cardId}`];
-      if (!entry) continue;
-      out.unique++;
-      out.copies += n;
-      const usd = valueUsd(entry, out.rates);
-      if (usd == null) out.unpriced++;
-      else out.usd += usd * n;
-    }
-  }
-  return out;
+export async function tierWorth(id, tier) {
+  const [model, prices] = await Promise.all([fetchCollection(id, { links: true }), fetchPrices(id)]);
+  const rates = ratesOf(prices);
+  return storage.ownedOf(model.getTier(tier).cards, storage.readCounts(id))
+    .reduce((usd, card) => usd + (valueUsd(prices?.cards?.[card.id], rates) ?? 0), 0);
 }
 
 export async function collectionWorth(ids) {
