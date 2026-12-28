@@ -18,6 +18,7 @@ const HEADER = {
   4: `${CMS}/products/s4/z9qog5qlpa_en_1920w.png`,
 };
 
+const photo = (product, logoFile) => ({ logoFrom: `https://tcgplayer-cdn.tcgplayer.com/product/${product}_in_1000x1000.jpg`, logoFile });
 const booster = (slug, code, released, group, logo, extra = {}) => ({
   slug, source: 'lorcana', code, syncKey: `I${code}`, kind: 'expansion', series: released.slice(0, 4), tcgplayer: [group], logo, ...extra,
 });
@@ -53,11 +54,11 @@ const SETS = [
   promo('promo-set-3', 'P3', 'Promo Set 3', '2025-08-18'),
   promo('challenge-promos-year-3', 'C2', 'Lorcana Challenge Year 3 Promos', '2026-01-16'),
   promo('disney-parks-promos', 'DIS', 'Disney Parks Promos', '2026-01-16'),
-  promo('curators-collection-heroines', 'CC1', 'Curator’s Collection: Heroines Edition', '2026-07-17'),
+  { ...promo('curators-collection-heroines', 'CC1', 'Curator’s Collection: Heroines Edition', '2026-07-17'), ...photo(702474, 'curators-collection-heroines') },
   promo('promo-set-4', 'P4', 'Promo Set 4', '2026-07-17'),
   promo('pd1-promos', 'PD1', 'PD1 Promos', '2026-07-28'),
   promo('c3-promos', 'C3', 'C3 Promos', '2026-10-01'),
-  { ...promo('curators-collection-beauty-and-the-beast', 'CC2', 'Curator’s Collection: Beauty and the Beast Edition', '2026-10-01'), seoName: 'Curator’s Collection: Beauty and the Beast' },
+  { ...promo('curators-collection-beauty-and-the-beast', 'CC2', 'Curator’s Collection: Beauty and the Beast Edition', '2026-10-01'), seoName: 'Curator’s Collection: Beauty and the Beast', ...photo(712752, 'curators-collection-beauty-and-the-beast') },
   promo('rph-promos', 'RPH', 'RPH Promos', '2026-10-16'),
 ];
 

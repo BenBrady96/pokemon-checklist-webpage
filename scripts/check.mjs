@@ -557,16 +557,27 @@ if (meg) {
 
 {
   const { GAME_LOGOS } = await import('./lib/collections.mjs');
-  const IMAGE_HOSTS = new Set(['assets.tcgdex.net', 'tcgplayer-cdn.tcgplayer.com', 'dz3we2x72f7ol.cloudfront.net', 'ravensburger.cloud', 'upload.wikimedia.org']);
+  const IMAGE_HOSTS = new Set(['assets.tcgdex.net', 'tcgplayer-cdn.tcgplayer.com', 'dz3we2x72f7ol.cloudfront.net', 'ravensburger.cloud', 'upload.wikimedia.org', 'img.yugioh-card.com']);
+  const LOGO_WIKI = 'archives.bulbagarden.net';
   const approved = (url) => IMAGE_HOSTS.has(new URL(url).host);
+  const logoMaps = { pokemon: (await import('../config/pokemon/logos.mjs')).default, yugioh: (await import('../config/yugioh/logos.mjs')).default };
+  const sets = [...CONFIG, ...COMING_SOON];
+  const lost = Object.entries(logoMaps).flatMap(([game, map]) => Object.keys(map).filter((slug) => !sets.some((e) => e.game === game && e.slug === slug)));
+  check(!lost.length, `every saved logo belongs to a set: ${lost.join(', ')}`);
+  const unsourced = sets.filter((e) => !e.logoFile !== !e.logoFrom).map((e) => e.id);
+  check(!unsourced.length, `every saved logo has its source: ${unsourced.join(', ')}`);
+  const wikiFiles = [];
   const used = [...Object.values(GAME_LOGOS), ...[...CONFIG, ...COMING_SOON].flatMap((e) => [e.logo, ...Object.values(e.images || {})])].filter(Boolean);
   for (const entry of CONFIG.filter((e) => e.curated?.imageSource)) {
     for (const card of models.get(entry.id).cards) used.push(...[].concat(entry.curated.imageSource(card, models.get(entry.id).cardById)));
   }
   for (const file of (await readdir(join(ROOT, 'config'), { recursive: true })).filter((f) => /\.(mjs|json)$/.test(f))) {
     const text = await readFile(join(ROOT, 'config', file), 'utf8');
+    if (text.includes(LOGO_WIKI)) wikiFiles.push(file.split(sep).join('/'));
     used.push(...(text.match(/https?:\/\/[^\s'"`<>]+?\.(?:png|jpe?g|webp|svg|gif|avif)\b/gi) || []));
   }
+  used.push(...sets.map((e) => e.logoFrom).filter((url) => url && new URL(url).host !== LOGO_WIKI));
+  check(wikiFiles.every((file) => file === 'pokemon/logos.mjs'), `Bulbagarden Archives is only used for Pokémon set logos: ${wikiFiles.join(', ')}`);
   const strangers = [...new Set(used.filter((url) => !approved(url)).map((url) => new URL(url).host))];
   check(used.length > 100 && !strangers.length, `images only come from approved hosts: ${strangers.join(', ')}`);
 }
