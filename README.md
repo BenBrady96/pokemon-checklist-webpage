@@ -40,7 +40,7 @@ The code is released under the [MIT Licence](LICENSE). That doesn't cover:
 
 - card images, names and logos, which belong to their owners
 - card data from [TCGdex](https://tcgdex.dev), [YGOPRODeck](https://ygoprodeck.com) and [LorcanaJSON](https://lorcanajson.org), Lorcana card images from [Lorcast](https://lorcast.com), and prices from [Cardmarket](https://www.cardmarket.com)'s price guide and from TCGplayer via [tcgcsv.com](https://tcgcsv.com), converted with exchange rates from [Frankfurter](https://frankfurter.dev)
-- set logos and pack pictures from TCGdex, YGOPRODeck, [Bulbagarden Archives](https://archives.bulbagarden.net), [TCGplayer](https://www.tcgplayer.com), Konami's [Yu-Gi-Oh! TCG website](https://www.yugioh-card.com/en/) and the [Disney Lorcana website](https://www.disneylorcana.com/)
+- set logos and pack pictures from TCGdex, YGOPRODeck, [Wikimedia Commons](https://commons.wikimedia.org), [TCGplayer](https://www.tcgplayer.com), Konami's [Yu-Gi-Oh! TCG website](https://www.yugioh-card.com/en/) and the [Disney Lorcana website](https://www.disneylorcana.com/)
 - the Outfit font ([SIL Open Font License](public/fonts/OFL.txt))
 - `qrcode.js` ([MIT](public/js/vendor/qrcode.LICENSE), © Kazuhiko Arase)
 - jsQR ([Apache License 2.0](public/js/vendor/jsqr/LICENSE))

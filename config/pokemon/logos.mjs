@@ -1,37 +1,33 @@
-const wiki = (file, logoFile, extra = {}) => ({ logoFrom: `https://archives.bulbagarden.net/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`, logoFile, ...extra });
 const photo = (product, logoFile, extra = {}) => ({ logoFrom: `https://tcgplayer-cdn.tcgplayer.com/product/${product}_in_1000x1000.jpg`, logoFile, ...extra });
+const commons = (path, logoFile) => ({ logoFrom: `https://upload.wikimedia.org/wikipedia/commons/${path}`, logoFile });
+const PROMO_STAR = { logoFrom: 'https://assets.tcgdex.net/univ/swsh/swshp/symbol.webp', logoFile: 'black-star-promos' };
+const MCDONALDS = commons('3/36/McDonald%27s_Golden_Arches.svg', 'mcdonalds');
+const BURGER_KING = commons('4/4b/Burger_King_logo_%281999%E2%80%932020%29.svg', 'burger-king');
+const POKE_BALL = commons('5/53/Pok%C3%A9_Ball_icon.svg', 'poke-ball');
 
-const WORLDS_FILES = {
-  2024: '2024 Pokémon World Championships logo.png',
-  2023: '2023 Pokémon World Championships logo.png',
-  2022: '2022 Pokémon World Championships logo.png',
-  2019: '2019 Pokémon World Championships logo.png',
-  2018: 'Pokémon World Championships 2018 logo.png',
-  2017: '2017 Pokémon World Championships logo.png',
-  2016: 'Pokémon World Championships 2016 logo.png',
-  2015: 'Pokémon World Championships 2015 logo.png',
-  2014: 'Pokémon World Championships 2014 logo.png',
-  2013: 'Pokémon World Championships 2013 logo.png',
-  2012: 'Pokémon World Championships 2012 logo.png',
-  2011: 'Pokémon World Championships 2011 logo.png',
-  2010: 'TCG World Championships 2010 logo.png',
-  2009: 'TCG World Championships 2009 logo.png',
-  2008: 'TCG World Championships 2008 logo.png',
-  2007: 'TCG World Championships 2007 logo.png',
-  2006: 'TCG World Championships 2006 logo.png',
-  2005: 'TCG World Championships 2005 logo.png',
-  2004: 'TCG World Championships 2004 logo.png',
-};
+const WORLDS_BOXES = { 2024: 616299, 2023: 532028, 2022: 475656, 2019: 200135, 2018: 181129, 2017: 175265, 2016: 170458, 2013: 645309 };
 
 export default {
-  '30th-celebration': wiki('30th Celebration Logo EN.png', '30th-celebration'),
-  'delta-reign': wiki('ME6 Logo EN.png', 'delta-reign'),
-  'flowing-fists': wiki('ME7 Logo EN.png', 'flowing-fists'),
-  'temporal-forces': wiki('SV5 Logo EN.png', 'temporal-forces'),
-  'dragon-majesty': wiki('Dragon Majesty Logo EN.png', 'dragon-majesty'),
-  'shining-legends': wiki('Shining Legends Logo EN.png', 'shining-legends'),
-  'my-first-battle': wiki('My First Battle logo.png', 'my-first-battle'),
-  ...Object.fromEntries(Object.entries(WORLDS_FILES).map(([year, file]) => [`world-championships-decks-${year}`, wiki(file, `world-championships-decks-${year}`)])),
+  '30th-celebration': photo(696613, '30th-celebration'),
+  'delta-reign': photo(712099, 'delta-reign'),
+  'flowing-fists': photo(735046, 'flowing-fists'),
+  'temporal-forces': photo(532841, 'temporal-forces'),
+  'dragon-majesty': photo(173392, 'dragon-majesty'),
+  'shining-legends': photo(155880, 'shining-legends'),
+  'my-first-battle': photo(520781, 'my-first-battle'),
+  ...Object.fromEntries(Object.entries(WORLDS_BOXES).map(([year, product]) => [`world-championships-decks-${year}`, photo(product, `world-championships-decks-${year}`)])),
+  ...Object.fromEntries([2015, 2014, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004].map((year) => [`world-championships-decks-${year}`, photo(616299, 'world-championships')])),
+
+  'me-black-star-promos': PROMO_STAR,
+  'sv-black-star-promos': PROMO_STAR,
+  'me-energy': photo(656263, 'me-energy'),
+  'sv-energy': photo(475425, 'sv-energy'),
+  ...Object.fromEntries([2026, 2019, 2018, 2017, 2016, 2015, 2014, 2012, 2011].map((year) => [`mcdonalds-collection-${year}`, MCDONALDS])),
+  'burger-king-collection-2009': BURGER_KING,
+  'burger-king-collection-2008': BURGER_KING,
+  'countdown-calendar': POKE_BALL,
+  'poke-card-creator-pack': POKE_BALL,
+  'best-of-game': POKE_BALL,
 
   'valentines-2027': photo(735297, 'valentines-2027'),
   'battle-academy-2024': photo(265253, 'battle-academy'),
