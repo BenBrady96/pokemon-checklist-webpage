@@ -112,7 +112,14 @@ const MAX_VIEW_LINKS = 4;
 let viewRun = 0;
 
 function viewRow(view, text) {
-  return `<li><a href="${asset(`${view.id}/`)}">${escapeHTML(VIEW_LABEL[view.kind](view.name))}</a> <small>${escapeHTML(text)}</small></li>`;
+  const row = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = asset(`${view.id}/`);
+  link.textContent = VIEW_LABEL[view.kind](view.name);
+  const count = document.createElement('small');
+  count.textContent = text;
+  row.append(link, ' ', count);
+  return row;
 }
 
 async function showViews(card, body) {
@@ -136,7 +143,8 @@ async function showViews(card, body) {
   if (run !== viewRun) return;
   const label = views.some((view) => view.kind === 'characters') ? 'Characters' : 'Related cards';
   body.querySelector('.info__tabs').insertAdjacentHTML('beforeend', tabHtml('views', label));
-  body.insertAdjacentHTML('beforeend', panelHtml('views', label, `<ul class="info__view-list">${rows.join('')}</ul>`));
+  body.insertAdjacentHTML('beforeend', panelHtml('views', label, '<ul class="info__view-list"></ul>'));
+  body.querySelector('.info__view-list').append(...rows);
 }
 
 function togglePanel(body, tab) {
